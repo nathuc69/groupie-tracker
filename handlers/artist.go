@@ -72,7 +72,7 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		Artist:    *found,
 		Locations: locs.Locations,
 		Dates:     dates.Dates,
-		Relations: rels.Relations,
+		Relations: rels.DatesLocations,
 	}
 
 	if err := artistTpl.Execute(w, data); err != nil {
