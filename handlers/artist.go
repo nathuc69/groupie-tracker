@@ -3,6 +3,7 @@ package handlers
 import (
 	"groupie-tracker/api"
 	"html/template"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -14,9 +15,11 @@ var artistTpl = template.Must(template.ParseFiles("templates/artist.html"))
 func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	//  1. Récupérer l’ID dans l’URL
 	//     /artist/3 → ["", "artist", "3"]
+	//     /gestion error → 404
 	parts := strings.Split(r.URL.Path, "/")
-	if len(parts) < 3 {
+	if len(parts) != 3 || parts[2] == "" {
 		http.NotFound(w, r)
+		log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
 		return
 	}
 

@@ -18,9 +18,15 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	// Route principale 'Index'
+	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		handlers.Index(w, r, artists)
+		if r.URL.Path == "/" {
+			handlers.Index(w, r, artists)
+			return
+		}
+		http.NotFound(w, r)
+		log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
+		log.Print("Error: Page not found")
 	})
 
 	// Route pour page 'Artist'
