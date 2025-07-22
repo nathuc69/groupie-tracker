@@ -21,7 +21,7 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
 		log.Print(err.Error())
-		http.Error(w, "Error : Invalid template", http.StatusNotFound)
+		RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")
 		log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
 		return
 	}

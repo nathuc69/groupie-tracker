@@ -24,9 +24,8 @@ func main() {
 			handlers.Index(w, r, artists)
 			return
 		}
-		http.NotFound(w, r)
+		handlers.RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")
 		log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
-		//log.Print("Error: Page not found")
 	})
 
 	// Route pour page 'Artist'
