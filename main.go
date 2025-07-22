@@ -26,7 +26,7 @@ func main() {
 		}
 		http.NotFound(w, r)
 		log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
-		log.Print("Error: Page not found")
+		//log.Print("Error: Page not found")
 	})
 
 	// Route pour page 'Artist'

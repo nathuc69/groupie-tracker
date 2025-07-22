@@ -81,4 +81,6 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	if err := artistTpl.Execute(w, data); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
+
+	log.Print(r.Method, " ", 200, " ", r.URL.Path)
 }
