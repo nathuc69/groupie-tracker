@@ -1,3 +1,4 @@
+```
 groupie-tracker/
 ├── go.mod
 ├── main.go
@@ -14,3 +15,4 @@ groupie-tracker/
 |   |   └── css/…
 │   ├── index.html
 │   └── artist.html
+```
