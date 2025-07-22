@@ -48,17 +48,17 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	// Charger dynamiquement les sous-ressources
 	locs, err := api.FetchLocations(found.LocationsURL)
 	if err != nil {
-		http.Error(w, "Impossible de charger les lieux", http.StatusBadGateway)
+		http.Error(w, "Unable to load locations...", http.StatusBadGateway)
 		return
 	}
 	dates, err := api.FetchDates(found.ConcertsURL)
 	if err != nil {
-		http.Error(w, "Impossible de charger les dates", http.StatusBadGateway)
+		http.Error(w, "Unable to load dates...", http.StatusBadGateway)
 		return
 	}
 	rels, err := api.FetchRelations(found.RelationsURL)
 	if err != nil {
-		http.Error(w, "Impossible de charger les relations", http.StatusBadGateway)
+		http.Error(w, "Unable to load relations...", http.StatusBadGateway)
 		return
 	}
 
