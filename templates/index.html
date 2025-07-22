@@ -11,7 +11,7 @@
 		<h1>Artists List</h1>
 		<div class="cards-container">
 			{{range .}}
-			<a href="/artist/{{.ID}}" class="card">
+			<a href="/artist/{{.ID}}" class="card {{cssClass .ID}}">
 				<img src="{{.Image}}" alt="{{.Name}}" class="card-img">
 				<div class="card-body">
 					<h2>{{.Name}}</h2>
