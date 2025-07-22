@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Groupie-Tracker</title>
+		<link rel="stylesheet" href="/assets/css/style.css">
+	</head>
+
+	<body>
+		<h1>Artists List</h1>
+		<div class="cards-container">
+			{{range .}}
+			<a href="/artist/{{.ID}}" class="card">
+				<img src="{{.Image}}" alt="{{.Name}}" class="card-img">
+				<div class="card-body">
+					<h2>{{.Name}}</h2>
+					<p>First album : {{.FirstAlbum}}</p>
+					<p>Creation : {{.CreationDate}}</p>
+				</div>
+			</a>
+			{{end}}
+		</div>
+</body>
+</html>
