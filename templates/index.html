@@ -4,19 +4,23 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Groupie-Tracker</title>
-		<link rel="stylesheet" href="/assets/css/style.css">
+        <link rel="stylesheet" href="/assets/css/style_fonts.css">
+		<link rel="stylesheet" href="/assets/css/style_index.css">
 	</head>
 
 	<body>
 		<h1>Artists List</h1>
-		<div class="cards-container">
+		<div id="cards-container">
 			{{range .}}
 			<a href="/artist/{{.ID}}" class="card {{cssClass .ID}}">
-				<img src="{{.Image}}" alt="{{.Name}}" class="card-img">
-				<div class="card-body">
-					<h2>{{.Name}}</h2>
-					<p>First album : {{.FirstAlbum}}</p>
-					<p>Creation : {{.CreationDate}}</p>
+                <div class="card-img1" style="background-image: url('{{.Image}}');">
+                    <img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+                </div>
+				<div class="card-txt">
+                    <p>{{.Name}}</p>
+					<!--<h2>{{.Name}}</h2>-->
+					<!--<p>First album : {{.FirstAlbum}}</p>-->
+					<!--<p>Creation : {{.CreationDate}}</p>-->
 				</div>
 			</a>
 			{{end}}

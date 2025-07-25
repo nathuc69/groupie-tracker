@@ -1,0 +1,53 @@
+@font-face {
+    font-family: 'filters-1';
+    src: url('../font/EuropeExt-Bold.eot');
+    src: url('../font/EuropeExt-Bold.eot?#iefix') format('embedded-opentype'),
+        url('../font/EuropeExt-Bold.woff2') format('woff2'),
+        url('../font/EuropeExt-Bold.woff') format('woff'),
+        url('../font/EuropeExt-Bold.svg#EuropeExt-Bold') format('svg');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'filters-2';
+    src: url('../font/ChiselNormal.eot');
+    src: url('../font/ChiselNormal.eot?#iefix') format('embedded-opentype'),
+        url('../font/ChiselNormal.woff2') format('woff2'),
+        url('../font/ChiselNormal.woff') format('woff'),
+        url('../font/ChiselNormal.svg#ChiselNormal') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'handwriting-1';
+    src: url('../font/InkFree.eot');
+    src: url('../font/InkFree.eot?#iefix') format('embedded-opentype'),
+        url('../font/InkFree.woff2') format('woff2'),
+        url('../font/InkFree.woff') format('woff'),
+        url('../font/InkFree.svg#InkFree') format('svg');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'handwriting-2';
+    src: url('../font/MonsterGame.eot');
+    src: url('../font/MonsterGame.eot?#iefix') format('embedded-opentype'),
+        url('../font/MonsterGame.woff2') format('woff2'),
+        url('../font/MonsterGame.woff') format('woff'),
+        url('../font/MonsterGame.svg#MonsterGame') format('svg');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'handwriting-3';
+    src: url('../font/SegoeScript-Bold.eot');
+    src: url('../font/SegoeScript-Bold.eot?#iefix') format('embedded-opentype'),
+        url('../font/SegoeScript-Bold.woff2') format('woff2'),
+        url('../font/SegoeScript-Bold.woff') format('woff'),
+        url('../font/SegoeScript-Bold.svg#SegoeScript-Bold') format('svg');
+    font-display: swap;
+}
