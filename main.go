@@ -15,15 +15,12 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	//Route pour la page d'erreur
-	if err != nil {
-		mux.HandleFunc("/errors/", func(w http.ResponseWriter, r *http.Request) {
-			handlers.RenderError(w, 500, "Can't load data :")
-		})
-	}
-
 	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if err != nil || len(artists) == 0 {
+			handlers.RenderError(w, 500, "Can't load data :")
+			return
+		}
 		if r.URL.Path == "/" {
 			handlers.Index(w, r, artists)
 			return
@@ -34,7 +31,12 @@ func main() {
 
 	// Route pour page 'Artist'
 	mux.HandleFunc("/artist/", func(w http.ResponseWriter, r *http.Request) {
-		handlers.Artist(w, r, artists)
+		if err != nil || len(artists) == 0 {
+			handlers.RenderError(w, 500, "Can't load data :")
+			return
+		} else {
+			handlers.Artist(w, r, artists)
+		}
 	})
 
 	// Fichiers statiques (CSS, JS, images…)
