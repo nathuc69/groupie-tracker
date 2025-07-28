@@ -12,15 +12,24 @@ var artists []api.Artist
 func main() {
 	var err error
 	artists, err = api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
-	if err != nil {
-		log.Fatalf("Can't load artists' data : %v", err)
-	}
 
 	mux := http.NewServeMux()
 
-	// Route principale 'Index'
+	//Route pour la page d'erreur
+	if err != nil {
+		mux.HandleFunc("/errors/", func(w http.ResponseWriter, r *http.Request) {
+			handlers.RenderError(w, 500, "Can't load data :")
+		})
+	}
+
+	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		handlers.Index(w, r, artists)
+		if r.URL.Path == "/" {
+			handlers.Index(w, r, artists)
+			return
+		}
+		handlers.RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")
+		//log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
 	})
 
 	// Route pour page 'Artist'
