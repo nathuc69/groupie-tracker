@@ -1,22 +1,9 @@
-body {
-            margin: 0;
-            height: 100vh;
-            background: linear-gradient(135deg, #232526 0%, #414345 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
         .center-container {
-            position: relative;
+            position: absolute;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .error-img {
-            max-width: 100%;
-            width: 100%;
-            opacity: 0.85;
-            display: block;
+
         }
         .error-text {
             position: absolute;
@@ -43,4 +30,9 @@ body {
             color: #fff;
             text-decoration: underline;
             font-size: 1.1em;
+        }
+        img {
+            width: 100px;
+            height: auto;
+            margin-top: 20px;
         }

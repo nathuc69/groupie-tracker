@@ -44,11 +44,6 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		return
 	}
 
-	// 3) Rendre le template avec l’artiste
-	/*if err := artistTpl.Execute(w, found); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-	}*/
-
 	//avec les données des autres tables:
 	// Charger dynamiquement les sous-ressources
 	locs, err := api.FetchLocations(found.LocationsURL)
