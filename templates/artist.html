@@ -51,6 +51,14 @@
       		{{end}}
     	</table>
 	</div>
+	<h2>Carte des lieux de concert</h2>
+{{ if .StaticMapURL }}
+	<img src="{{.StaticMapURL}}" alt="Carte des lieux de concert" style="max-width: 100%; height: auto;">
+{{ else }}
+	<p>Aucune coordonnée disponible pour afficher la carte.</p>
+{{ end }}
+
+
 </body>
 
 </html>

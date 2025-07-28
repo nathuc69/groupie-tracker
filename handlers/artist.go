@@ -2,18 +2,21 @@ package handlers
 
 import (
 	"groupie-tracker/api"
+	"groupie-tracker/geo"
 	"html/template"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
 )
 
+// Clé API Geoapify
+const geoapifyAPIKey = "516cd2fbacbc465cb04c31ac4a3a8674"
+
+// 🖼️ Template HTML pour la page artiste
 var artistTpl = template.Must(template.ParseFiles("templates/artist.html"))
 
-// Artist affiche la page d’un artiste donné
 func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
-	//  1. Récupérer l’ID dans l’URL
-	//     /artist/3 → ["", "artist", "3"]
 	parts := strings.Split(r.URL.Path, "/")
 	if len(parts) < 3 {
 		http.NotFound(w, r)
@@ -26,7 +29,6 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		return
 	}
 
-	// 2) Chercher l’artiste
 	var found *api.Artist
 	for i := range artists {
 		if artists[i].ID == id {
@@ -39,40 +41,51 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		return
 	}
 
-	// 3) Rendre le template avec l’artiste
-	/*if err := artistTpl.Execute(w, found); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-	}*/
-
-	//avec les données des autres tables:
-	// Charger dynamiquement les sous-ressources
 	locs, err := api.FetchLocations(found.LocationsURL)
 	if err != nil {
-		http.Error(w, "Unable to load locations...", http.StatusBadGateway)
+		http.Error(w, "Unable to load locations", http.StatusBadGateway)
 		return
 	}
 	dates, err := api.FetchDates(found.ConcertsURL)
 	if err != nil {
-		http.Error(w, "Unable to load dates...", http.StatusBadGateway)
+		http.Error(w, "Unable to load dates", http.StatusBadGateway)
 		return
 	}
 	rels, err := api.FetchRelations(found.RelationsURL)
 	if err != nil {
-		http.Error(w, "Unable to load relations...", http.StatusBadGateway)
+		http.Error(w, "Unable to load relations", http.StatusBadGateway)
 		return
 	}
 
-	// ViewModel pour le template
+	// Géo → coordonnées
+	var coords []geo.Coord
+	for _, loc := range locs.Locations {
+		clean := geo.CleanLocationName(loc)
+		coord, err := geo.GeocodeLocation(clean, geoapifyAPIKey)
+		if err != nil {
+			log.Printf("Erreur geocoding pour %s : %v", clean, err)
+			continue
+		}
+		coords = append(coords, coord)
+	}
+
+	staticMap := geo.BuildStaticMapURL(coords)
+	// log.Println("Static map URL:", staticMap)
+
 	data := struct {
 		api.Artist
-		Locations []string
-		Dates     []string
-		Relations map[string][]string
+		Locations    []string
+		Dates        []string
+		Relations    map[string][]string
+		Coords       []geo.Coord
+		StaticMapURL string
 	}{
-		Artist:    *found,
-		Locations: locs.Locations,
-		Dates:     dates.Dates,
-		Relations: rels.DatesLocations,
+		Artist:       *found,
+		Locations:    locs.Locations,
+		Dates:        dates.Dates,
+		Relations:    rels.DatesLocations,
+		Coords:       coords,
+		StaticMapURL: staticMap,
 	}
 
 	if err := artistTpl.Execute(w, data); err != nil {
