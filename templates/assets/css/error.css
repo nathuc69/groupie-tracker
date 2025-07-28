@@ -1,0 +1,38 @@
+        .center-container {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+        .error-text {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            text-shadow: 2px 2px 8px #000;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .error-text h2 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        .error-text p {
+            margin: 0;
+            font-size: 1.2em;
+        }
+        .back-link {
+            display: block;
+            margin: 30px auto 0 auto;
+            text-align: center;
+            color: #fff;
+            text-decoration: underline;
+            font-size: 1.1em;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            margin-top: 20px;
+        }
