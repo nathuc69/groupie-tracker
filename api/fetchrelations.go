@@ -7,8 +7,8 @@ import (
 
 // Relations représente la réponse de /relation/{id}
 type Relations struct {
-	Index     int                 `json:"index"`
-	Relations map[string][]string `json:"relations"`
+	Index          int                 `json:"index"`
+	DatesLocations map[string][]string `json:"datesLocations"`
 }
 
 // FetchRelations charge les relations depuis l’URL

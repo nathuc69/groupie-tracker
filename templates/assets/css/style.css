@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    color: white;
 }
 
 body {
@@ -40,4 +41,9 @@ h1 {
 .card h2 {
     text-align: center;
     margin: .6rem 0;
+}
+
+table {
+    border: 2px solid rgb(7, 5, 5);
+    background-color: rgb(8, 87, 25, 0.5);
 }
