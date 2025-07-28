@@ -18,14 +18,17 @@ func isPrime(n int) bool {
 	return true
 }
 
-func cssClass(id int) string {
+func cssClassCard(id int) string {
 	if isPrime(id) {
 		return "A"
 	}
 	if id%3 == 0 {
 		return "B"
 	}
-	return "C"
+	if id%5 == 0 {
+		return "C"
+	}
+	return "D"
 }
 
 // traitement du template Index, dans tpl
@@ -34,7 +37,7 @@ func cssClass(id int) string {
 // V2 pour varier le style des cards:
 var tpl = template.Must(
 	template.New("index.html").
-		Funcs(template.FuncMap{"cssClass": cssClass}).
+		Funcs(template.FuncMap{"cssClassCard": cssClassCard}).
 		ParseFiles("templates/index.html"))
 
 // Index sert la page d’accueil en récupérant la liste d’artistes

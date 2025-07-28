@@ -49,5 +49,27 @@
         url('../font/SegoeScript-Bold.woff2') format('woff2'),
         url('../font/SegoeScript-Bold.woff') format('woff'),
         url('../font/SegoeScript-Bold.svg#SegoeScript-Bold') format('svg');
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'handwriting-4';
+    src: url('../font/HomemadeApple-webfont.eot');
+    src: url('../font/HomemadeApple-webfont.eot?#iefix') format('embedded-opentype'),
+        url('../font/HomemadeApple-webfont.woff2') format('woff2'),
+        url('../font/HomemadeApple-webfont.woff') format('woff'),
+        url('../font/HomemadeApple-webfont.ttf') format('truetype'),
+        url('../font/HomemadeApple-webfont.svg#homemade_appleregular') format('svg');
+		font-display: swap;
+}
+
+@font-face {
+    font-family: 'handwriting-5';
+    src: url('../font/Snake.eot');
+    src: url('../font/Snake.eot?#iefix') format('embedded-opentype'),
+        url('../font/Snake.woff2') format('woff2'),
+        url('../font/Snake.woff') format('woff'),
+		url('../font/Snake.ttf') format('truetype'),
+        url('../font/Snake.svg#Snake') format('svg');
     font-display: swap;
 }

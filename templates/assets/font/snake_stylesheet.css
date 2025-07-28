@@ -1,0 +1,12 @@
+@font-face {
+    font-family: 'Snake';
+    src: url('Snake.eot');
+    src: url('Snake.eot?#iefix') format('embedded-opentype'),
+        url('Snake.woff2') format('woff2'),
+        url('Snake.woff') format('woff'),
+        url('Snake.svg#Snake') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+

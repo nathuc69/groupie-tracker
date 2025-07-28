@@ -131,7 +131,7 @@ h1 {
     font-style: italic;
     font-size: 2.6rem;
     line-height: 1.9rem;
-    color: rgba(39, 38, 143, .9);
+    color: rgba(45, 42, 160, .9);
 }
 .C {
     /*background-color: green;*/
@@ -142,6 +142,16 @@ h1 {
     font-size: 2rem;
     line-height: 1.7rem;
     color: rgba(0, 0, 0, .8);
+}
+.D {
+    /*background-color: purple;*/
+    background-image: url('../img/img_index/cards_receit.webp');
+    font-family: 'handwriting-5';
+    font-weight: normal;
+    font-style: italic;
+    font-size: 3.8rem;
+    line-height: 2rem;
+    color: rgba(96, 96, 96, .9);
 }
 
 .card-img1 {
@@ -169,4 +179,5 @@ h1 {
     text-align: center;
     width: 80%;
     padding-top: 13px;
+    mix-blend-mode: multiply;
 }

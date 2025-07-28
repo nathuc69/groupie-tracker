@@ -12,7 +12,7 @@
 		<h1>Artists List</h1>
 		<div id="cards-container">
 			{{range .}}
-			<a href="/artist/{{.ID}}" class="card {{cssClass .ID}}">
+			<a href="/artist/{{.ID}}" class="card {{cssClassCard .ID}}">
                 <div class="card-img1" style="background-image: url('{{.Image}}');">
                     <img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
                 </div>
