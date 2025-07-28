@@ -12,11 +12,15 @@ var artists []api.Artist
 func main() {
 	var err error
 	artists, err = api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
-	if err != nil {
-		log.Fatalf("Can't load artists' data : %v", err)
-	}
 
 	mux := http.NewServeMux()
+
+	//Route pour la page d'erreur
+	if err != nil {
+		mux.HandleFunc("/errors/", func(w http.ResponseWriter, r *http.Request) {
+			handlers.RenderError(w, 500, "Can't load data :")
+		})
+	}
 
 	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
