@@ -9,21 +9,28 @@
 	</head>
 
 	<body>
-		<h1>Artists List</h1>
-		<div id="cards-container">
-			{{range .}}
-			<a href="/artist/{{.ID}}" class="card {{cssClassCard .ID}}">
-                <div class="card-img1" style="background-image: url('{{.Image}}');">
-                    <img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
-                </div>
-				<div class="card-txt">
-                    <p>{{.Name}}</p>
-					<!--<h2>{{.Name}}</h2>-->
-					<!--<p>First album : {{.FirstAlbum}}</p>-->
-					<!--<p>Creation : {{.CreationDate}}</p>-->
-				</div>
-			</a>
-			{{end}}
-		</div>
+		<header>filter buttons</header>
+		<main>
+			<div id="settings">
+                <!--searchbar & filter appear button-->
+                
+            </div>
+			<div id="cards-container">
+				{{range .}}
+				<a href="/artist/{{.ID}}" class="card {{cssClassCard .ID}}">
+					<div class="card-img1" style="background-image: url('{{.Image}}');">
+						<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+					</div>
+					<div class="card-txt">
+						<p>{{.Name}}</p>
+						<!--<h2>{{.Name}}</h2>-->
+						<!--<p>First album : {{.FirstAlbum}}</p>-->
+						<!--<p>Creation : {{.CreationDate}}</p>-->
+					</div>
+				</a>
+				{{end}}
+			</div>
+		</main>
+		<footer></footer>
 </body>
 </html>

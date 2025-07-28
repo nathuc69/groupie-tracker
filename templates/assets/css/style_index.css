@@ -5,31 +5,51 @@
 }
 
 body {
-	background-color: rgb(96,96,96);
+	background-color: rgb(64, 64, 64);
+	/*background-color: hotpink;*/
 	width: 100%;
 	height: 100%;
+	display: flex;
+	flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+header {
+	background-color: rgba(144, 238, 144, .4);
+	width: 80%;
+	height: 300px;
+	display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+	/*background-color: rgba(255 ,96 ,96 , 1);*/
+	width: 100%;
+	height: fit-content;
+	padding: 82px;
 	background-image:
-		url('/assets/amp_cornerTL.webp'),
-		url('/assets/amp_cornerTR.webp'),
-		url('/assets/amp_cornerBR.webp'),
-		url('/assets/amp_cornerBL.webp'),
-		url('/assets/amp_frameT.webp'),
-		url('/assets/amp_frameS.webp'),
-		url('/assets/amp_frameS.webp'),
-		url('/assets/amp_frameB.webp'),
-		url('/assets/amp_covergrid.webp'),
-		url('/assets/truebg.webp');
+		url('../img/img_index/amp_cornerTL.webp'),
+		url('../img/img_index/amp_cornerTR.webp'),
+		url('../img/img_index/amp_cornerBR.webp'),
+		url('../img/img_index/amp_cornerBL.webp'),
+		url('../img/img_index/amp_frameT.webp'),
+		url('../img/img_index/amp_frameL.webp'),
+		url('../img/img_index/amp_frameR.webp'),
+		url('../img/img_index/amp_frameB.webp');
+		/*url('/assets/amp_covergrid.webp'),
+		url('/assets/truebg.webp');*/
 	background-position:
 		left top,
 		right top,
 		right bottom,
 		left bottom,
-		left top,
-		left top,
-		right top,
-		left bottom,
-		center,
-		center;
+		center top,
+		left center,
+		right center,
+		center bottom;
+		/*center,
+		center*/;
 	background-size:
 		inherit,
 		inherit,
@@ -38,9 +58,9 @@ body {
 		inherit,
 		inherit,
 		inherit,
-		inherit,
-		inherit,
-		cover;
+		inherit;
+		/*inherit,
+		cover*/;
 	background-repeat:
 		no-repeat,
 		no-repeat,
@@ -49,10 +69,10 @@ body {
 		repeat-x,
 		repeat-y,
 		repeat-y,
-		repeat-x,
-		repeat,
-		no-repeat;
-	background-attachment:
+		repeat-x;
+		/*repeat,
+		no-repeat*/;
+	/*background-attachment:
 		fixed,
 		fixed,
 		fixed,
@@ -62,27 +82,33 @@ body {
 		fixed,	
 		fixed,
 		fixed,
-		scroll;
-    /*display: flex;
+		scroll;*/
+    display: flex;
+	flex-direction: column;
     justify-content: center;
-    align-items: center;*/
-    overflow: auto;
+    align-items: center;
+    /*overflow: auto;*/
+	border-radius: 66px;
 }
 
-h1 {
-    background-color: rgba(8, 87, 25, 0.5);
-    /*display: block;*/
-    text-align: center;
+#settings {
+	background-color: rgba(72, 61, 139, .5);
+	width: 100%;
+	height: 300px;
 }
 
 #cards-container {
-    background-color: rgba(138, 43, 226, .5);
-    width: 80vw;
-    height: 80vh;
+    /*background-color: rgba(43, 226, 171, .5);*/
+    width: 100%;
+    height: fit-content;
     margin: auto;
     padding: 4vh;
     display: flex;
     flex-wrap: wrap;
+	justify-content: center;
+	border-radius: 0 0 20px 20px;
+	box-shadow: inset 0 6px 6px 2px rgba(255, 255, 255, .4),
+				inset 0 -6px 6px 2px rgba(0, 0, 0, .4);
 }
 
 #cards-container a {
@@ -180,4 +206,10 @@ h1 {
     width: 80%;
     padding-top: 13px;
     mix-blend-mode: multiply;
+}
+
+footer {
+	/*background-color: rgba(255, 69, 0, .4);*/
+	width: 100%;
+	height: 50px;
 }
