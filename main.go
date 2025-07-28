@@ -29,7 +29,7 @@ func main() {
 			return
 		}
 		handlers.RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")
-		/*log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)*/
+		//log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
 	})
 
 	// Route pour page 'Artist'
