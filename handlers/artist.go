@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"groupie-tracker/api"
-	"groupie-tracker/geo"
 	"html/template"
 	"log"
 	"net/http"
@@ -72,10 +71,10 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	}
 
 	// Géo → coordonnées
-	var coords []geo.Coord
+	var coords []api.Coord
 	for _, loc := range locs.Locations {
-		clean := geo.CleanLocationName(loc)
-		coord, err := geo.GeocodeLocation(clean, geoapifyAPIKey)
+		clean := api.CleanLocationName(loc)
+		coord, err := api.GeocodeLocation(clean, geoapifyAPIKey)
 		if err != nil {
 			log.Printf("Erreur geocoding pour %s : %v", clean, err)
 			continue
@@ -83,7 +82,7 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		coords = append(coords, coord)
 	}
 
-	staticMap := geo.BuildStaticMapURL(coords)
+	staticMap := api.BuildStaticMapURL(coords)
 	// log.Println("Static map URL:", staticMap)
 
 	data := struct {
@@ -91,7 +90,7 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		Locations    []string
 		Dates        []string
 		Relations    map[string][]string
-		Coords       []geo.Coord
+		Coords       []api.Coord
 		StaticMapURL string
 	}{
 		Artist:       *found,
