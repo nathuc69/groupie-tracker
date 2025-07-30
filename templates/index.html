@@ -14,43 +14,42 @@
 			<fieldset>
 				<legend>Number of Band Members</legend>
 				<div id="members-number" role="group" aria-label="Basic radio toggle button group">
-					<input type="radio" name="btnradio" autocomplete="off" checked="">
-					<label for="btnradio1">1</label>
-					<input type="radio" name="btnradio" autocomplete="off" checked="">
+                    <label for="btnradio1">1</label>
+					<input type="radio" name="btnradio1" autocomplete="off">
 					<label for="btnradio2">2</label>
-					<input type="radio" name="btnradio" autocomplete="off" checked="">
+					<input type="radio" name="btnradio2" autocomplete="off">
 					<label for="btnradio3">3</label>
-					<input type="radio" name="btnradio" autocomplete="off" checked="">
-					<label for="btnradio3">4</label>
-					<input type="radio" name="btnradio" autocomplete="off" checked="">
-					<label for="btnradio3">5</label>
-					<input type="radio" name="btnradio" autocomplete="off" checked="">
-					<label for="btnradio3">6</label>
-					<input type="radio" name="btnradio" autocomplete="off" checked="">
-					<label for="btnradio3">7</label>
+					<input type="radio" name="btnradio3" autocomplete="off">
+					<label for="btnradio4">4</label>
+					<input type="radio" name="btnradio4" autocomplete="off">
+					<label for="btnradio5">5</label>
+					<input type="radio" name="btnradio5" autocomplete="off">
+					<label for="btnradio6">6</label>
+					<input type="radio" name="btnradio6" autocomplete="off">
+					<label for="btnradio7">7</label>
+					<input type="radio" name="btnradio7" autocomplete="off">
+                    <!--<input type="radio" name="btnradio7" autocomplete="off" checked="">-->
 				</div>
 			</fieldset>
 			<fieldset>
 				<legend>Band Creation Year</legend>
-				<label for="creationRange1"></label>
-				<input type="range" id="creationRange1" min="0" max="5" step="0.5">
-				<!--<label for="disabledRange" class="form-label">Disabled range</label>
-				<input type="range" id="disabledRange" disabled="">-->
-				<label for="creationRange2"></label>
-				<input type="range" id="creationRange2" min="0" max="5" step="0.5">
+				<label for="creationRangeStart">between... </label>
+				<input type="range" for="creationRangeStart" min="1925" max="2025" step="1">
+				<label for="creationRangeEnd">...and </label>
+				<input type="range" for="creationRangeEnd" min="1925" max="2025" step="1">
 			</fieldset>
 			<fieldset>
 				<legend>First Album Release Date</legend>
-				<label for="firstalbumRange1"></label>
-				<input type="range" id="firstalbumRange1" min="0" max="5" step="0.5">
-				<label for="firstalbumRange2"></label>
-				<input type="range" id="firstalbumRange2" min="0" max="5" step="0.5">
+				<label for="firstalbumRangeStart">between... </label>
+				<input type="range" for="firstalbumRangeStart" min="1925" max="2025" step="1">
+				<label for="firstalbumRangeEnd">...and </label>
+				<input type="range" for="firstalbumRangeEnd" min="1925" max="2025" step="1">
 			</fieldset>
 			<fieldset>
 				<legend>Concert Locations</legend>
 				<div>
-					<label for="exampleSelect1" class="form-label mt-4">Example select</label>
-					<select class="form-select" id="exampleSelect1">
+					<label for="country">Country/label>
+					<select name="country">
 						<option>1</option>
 						<option>2</option>
 						<option>3</option>
@@ -59,8 +58,8 @@
 					</select>
 				</div>
 				<div>
-					<label for="exampleSelect1" class="form-label mt-4">Example disabled select</label>
-					<select class="form-select" id="exampleDisabledSelect1" disabled="">
+					<label for="subCountry">State/Region/City</label>
+					<select name="subCountry" disabled="">
 						<option>1</option>
 						<option>2</option>
 						<option>3</option>
@@ -82,7 +81,7 @@
 			<div id="cards-container">
 				{{range .}}
 				<a href="/artist/{{.ID}}" class="card {{cssClassCard .ID}}">
-					<div class="card-img1" style="background-image: url('{{.Image}}');">
+					<div class="{{cssClassCard .ID}}-bg-img1 card-img1" style="background-image: url('{{.Image}}');">
 						<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
 					</div>
 					<div class="card-txt">
@@ -100,7 +99,7 @@
 
 <script>
 	const header = document.querySelector('header');
-	const togbutt    = document.querySelector('#toggle-butt');
+	const togbutt = document.querySelector('#toggle-butt');
 
 	togbutt.addEventListener('click', () => {
 		header.classList.toggle('expanded');

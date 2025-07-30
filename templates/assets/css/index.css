@@ -189,6 +189,10 @@ main {
     line-height: 1.6rem;
     color: rgba(219, 7, 7, .8);
 }
+.A-bg-img1 {
+	background-color: rgb(209, 197, 182);
+	background-blend-mode: darken;
+}
 .B {
     /*background-color: blue;*/
     background-image: url('../img/img_index/cards_squaredpaper.webp');
@@ -198,6 +202,10 @@ main {
     font-size: 2.6rem;
     line-height: 1.9rem;
     color: rgba(45, 42, 160, .9);
+}
+.B-bg-img1 {
+	background-color: rgb(203, 205, 206);
+	background-blend-mode: darken;  
 }
 .C {
     /*background-color: green;*/
@@ -209,6 +217,10 @@ main {
     line-height: 1.7rem;
     color: rgba(0, 0, 0, .8);
 }
+.C-bg-img1 {
+	background-color: rgb(252, 222, 122);
+	background-blend-mode: darken;
+}
 .D {
     /*background-color: purple;*/
     background-image: url('../img/img_index/cards_receit.webp');
@@ -219,12 +231,16 @@ main {
     line-height: 2rem;
     color: rgba(96, 96, 96, .9);
 }
+.D-bg-img1 {
+	background-color: rgb(196, 199, 203);
+	background-blend-mode: darken;
+}
 
 .card-img1 {
     width: 240px;
     height: 240px;
-    background-color: rgb(221, 201, 177);
-    background-blend-mode: darken;
+    /*background-color: rgb(221, 201, 177);*/
+    /*background-blend-mode: darken;*/
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
