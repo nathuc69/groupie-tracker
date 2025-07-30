@@ -7,11 +7,12 @@
 body {
 	background-color: rgb(64, 64, 64);
 	/*background-color: hotpink;*/
-	width: 100%;
+	width: 100vw;
 	height: 100%;
+    min-height: 100vh;
 	display: flex;
 	flex-direction: column;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
 }
 
@@ -69,7 +70,8 @@ details[open] header {
 main {
 	/*background-color: rgba(255 ,96 ,96 , 1);*/
 	width: 100%;
-	height: fit-content;
+	height: 100%;
+    min-height: calc(100vh - 50px); /*<-footer height*/
 	padding: 82px;
 	background-image:
 		url('../img/img_index/amp_cornerTL.webp'),
@@ -127,7 +129,6 @@ main {
 		fixed,
 		scroll;*/
     display: flex;
-	flex-direction: column;
     justify-content: center;
     align-items: center;
     /*overflow: auto;*/
@@ -142,6 +143,13 @@ main > div:first-child {
 	box-shadow: 
 	inset 0 2px 7px 2px rgba(0,0,0,.4), 
 	inset 0 4px 10px 2px rgba(0,0,0,.3);
+    width: 100%;
+    height: 100%;
+    min-height: calc(100vh - 50px - 164px); /*<- footer, padding heights*/
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
 }
 
 #settings {
@@ -157,7 +165,8 @@ main > div:first-child {
 #cards-container {
     /*background-color: rgba(43, 226, 171, .5);*/
     width: 100%;
-    height: fit-content;
+    height: 100%;
+    min-height: calc(100vh - 50px - 164px - 300px); /*<- footer, padding, #settings heights*/
     margin: auto;
     padding: 4vh;
     display: flex;
