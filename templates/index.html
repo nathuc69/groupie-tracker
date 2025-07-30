@@ -71,27 +71,29 @@
 		</header>
 
 		<main>
-			<div id="settings">
-				<button id="toggle-butt">Filters</button>
-				<form>
-					<input type="search" placeholder="Search">
-					<button type="submit">Search</button>
-				</form>
-            </div>
-			<div id="cards-container">
-				{{range .}}
-				<a href="/artist/{{.ID}}" class="card {{cssClassCard .ID}}">
-					<div class="{{cssClassCard .ID}}-bg-img1 card-img1" style="background-image: url('{{.Image}}');">
-						<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
-					</div>
-					<div class="card-txt">
-						<p>{{.Name}}</p>
-						<!--<h2>{{.Name}}</h2>-->
-						<!--<p>First album : {{.FirstAlbum}}</p>-->
-						<!--<p>Creation : {{.CreationDate}}</p>-->
-					</div>
-				</a>
-				{{end}}
+			<div>
+				<div id="settings">
+					<button id="toggle-butt">Filters</button>
+					<form>
+						<input type="search" placeholder="Search">
+						<button type="submit">Search</button>
+					</form>
+				</div>
+				<div id="cards-container">
+					{{range .}}
+					<a href="/artist/{{.ID}}" class="card">
+						<div class="card-img1" style="background-image: url('{{.Image}}');">
+							<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+						</div>
+						<div class="card-txt">
+							<p>{{.Name}}</p>
+							<!--<h2>{{.Name}}</h2>-->
+							<!--<p>First album : {{.FirstAlbum}}</p>-->
+							<!--<p>Creation : {{.CreationDate}}</p>-->
+						</div>
+					</a>
+					{{end}}
+				</div>
 			</div>
 		</main>
 		<footer></footer>
