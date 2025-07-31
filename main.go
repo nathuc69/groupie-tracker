@@ -25,12 +25,8 @@ func main() {
 
 	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/" {
-			handlers.Index(w, r, artists)
-			// handlers.Index(w, r)
-		}
-		handlers.RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")
-		//log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)
+		handlers.Index(w, r, artists)
+		// handlers.Index(w, r)
 	})
 
 	// Route pour page 'Artist'

@@ -3,6 +3,7 @@ package handlers
 import (
 	"groupie-tracker/api"
 	"html/template"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -111,6 +112,12 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 
 // V2 avec filtres... --------------------------------------------------------
 func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
+
+	if r.URL.Path != "/" {
+		RenderError(w, http.StatusNotFound, "Page Not Found, The page you are looking for does not exist.")
+		return
+	}
+
 	// 1. on parse les filtres
 	f := parseFilters(r)
 	//log.Printf("Filters: %+v", f)
@@ -139,9 +146,10 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	data := PageData{Artists: filteredArtists, Filter: f}
 
 	if err := tpl.Execute(w, data); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		log.Println(err.Error())
+		//http.Error(w, err.Error(), http.StatusInternalServerError)
+		RenderError(w, http.StatusInternalServerError, "-Test- internal server error")
 		return
-		////RenderError(w, 500, "internal server error")
 	}
 }
 
