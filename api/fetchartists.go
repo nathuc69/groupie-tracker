@@ -8,7 +8,6 @@ import (
 
 //const ArtistsURL = "https://groupietrackers.herokuapp.com/api/artists"
 
-// Artist doit être exporté (majuscule) pour être visible hors du package
 type Artist struct {
 	ID           int      `json:"id"`
 	Name         string   `json:"name"`
@@ -34,7 +33,7 @@ func FetchArtists(url string) ([]Artist, error) {
 	}
 
 	var list []Artist
-	/*'json.Unmarshal' remplit 'list' à partir de 'data' et renvoie aussi une erreur
+	/*'json.Unmarshal' remplit 'list' à partir de 'data' et renvoie une erreur
 	la syntaxe suivante permet de combiner en une seule ligne :
 	 - la déclaration et l’appel à 'json.Unmarshal'
 	 - le test immédiat de l’erreur retournée*/

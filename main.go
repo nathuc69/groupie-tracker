@@ -28,7 +28,6 @@ func main() {
 		if r.URL.Path == "/" {
 			handlers.Index(w, r, artists)
 			// handlers.Index(w, r)
-			return
 		}
 		handlers.RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")
 		//log.Print(r.Method, " ", http.StatusNotFound, " ", r.URL.Path)

@@ -9,13 +9,7 @@ import (
 )
 
 // traitement du template Index, dans tpl:
-/*var tpl = template.Must(template.ParseFiles("templates/index.html"))*/
-// traitement de tous les templates html, dans tpl:
-var (
-	tpl = template.Must(template.
-		ParseFiles("templates/index.html")).
-		ParseGlob("templates/partials/*.html")
-)
+var tpl = template.Must(template.ParseFiles("templates/index.html"))
 
 // FILTER contient les valeurs du formulaire
 type Filter struct {
@@ -64,25 +58,25 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 	var filteredArtists []api.Artist
 
 	for _, a := range artists {
-		// recherche textuelle
+		// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
 		/*if f.Search != "" &&
 			!strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
 			log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
 			continue
 		}*/
-		// Nbre de membres
+		// Nbre de membres:
 		if f.Members != 0 && len(a.Members) != f.Members {
 			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
 			continue
 		}
-		// année de création
+		// année de création:
 		if a.CreationDate < f.CreationStart ||
 			a.CreationDate > f.CreationEnd {
 			/*log.Printf("skip %q: création %d hors [%d–%d]\n",
 			a.Name, a.CreationDate, f.CreationStart, f.CreationEnd)*/
 			continue
 		}
-		// année du 1er album (on extrait l'année du format YYYY-MM-DD)
+		// année du 1er album (on extrait l'année du format DD-MM-YYYY)!!:
 		parts := strings.Split(a.FirstAlbum, "-")
 		year, _ := strconv.Atoi(parts[2])
 		if year < f.FirstAlbumStart || year > f.FirstAlbumEnd {
@@ -90,7 +84,7 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 			a.Name, year, f.FirstAlbumStart, f.FirstAlbumEnd)*/
 			continue
 		}
-		// filtre sur country/subCountry si nécessaire
+		// filtre incomplet sur 'country/subCountry'...
 		/*if f.Country != "" && a.location.Country != f.Country {
 					// ici, appeler api.FetchLocations(a.LocationsURL)...
 					// pour simplifier on l’omet ou on met en cache
@@ -112,6 +106,7 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
 }*/
+
 // ---------------------------------------------------------------------------
 
 // V2 avec filtres... --------------------------------------------------------
@@ -122,10 +117,10 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 
 	// 2. on récupère tous les artistes
 	/*artists, err := api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}*/
+	  if err != nil {
+	  	http.Error(w, err.Error(), http.StatusInternalServerError)
+	  	return
+	  }*/
 	/*DEBUG*/
 	//log.Printf("Total artists: %d", len(artists))
 	/*DEBUG if len(artists) > 0 {
@@ -146,6 +141,7 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	if err := tpl.Execute(w, data); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
+		////RenderError(w, 500, "internal server error")
 	}
 }
 
