@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"groupie-tracker/api"
-	"groupie-tracker/geo"
 	"html/template"
 	"log"
 	"net/http"
@@ -30,7 +29,7 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	id, err := strconv.Atoi(parts[2])
 	if err != nil {
 		RenderError(w, 500, "Invalid ID")
-		//log.Print(r.Method, " ", http.StatusInternalServerError, " ", r.URL.Path)
+		/*log.Print(r.Method, " ", http.StatusInternalServerError, " ", r.URL.Path)*/
 		return
 	}
 
@@ -51,9 +50,8 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	// Charger dynamiquement les sous-ressources
 	locs, err := api.FetchLocations(found.LocationsURL)
 	if err != nil {
-		RenderError(w, 502, "Unable to load locations")
-		//log.Print(r.Method, " ", http.StatusBadGateway, " ", r.URL.Path)
-		/*http.Error(w, "Unable to load locations", http.StatusBadGateway)*/
+		RenderError(w, 502, "Unable to load locations...")
+		/*log.Print(r.Method, " ", http.StatusBadGateway, " ", r.URL.Path)*/
 		return
 	}
 	dates, err := api.FetchDates(found.ConcertsURL)
@@ -73,10 +71,10 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	}
 
 	// Géo → coordonnées
-	var coords []geo.Coord
+	var coords []api.Coord
 	for _, loc := range locs.Locations {
-		clean := geo.CleanLocationName(loc)
-		coord, err := geo.GeocodeLocation(clean, geoapifyAPIKey)
+		clean := api.CleanLocationName(loc)
+		coord, err := api.GeocodeLocation(clean, geoapifyAPIKey)
 		if err != nil {
 			log.Printf("Erreur geocoding pour %s : %v", clean, err)
 			continue
@@ -84,7 +82,7 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		coords = append(coords, coord)
 	}
 
-	staticMap := geo.BuildStaticMapURL(coords)
+	staticMap := api.BuildStaticMapURL(coords)
 	// log.Println("Static map URL:", staticMap)
 
 	data := struct {
@@ -92,7 +90,7 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		Locations    []string
 		Dates        []string
 		Relations    map[string][]string
-		Coords       []geo.Coord
+		Coords       []api.Coord
 		StaticMapURL string
 	}{
 		Artist:       *found,

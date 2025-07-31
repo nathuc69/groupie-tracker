@@ -1,55 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
+
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Groupie-Tracker</title>
-		<link rel="stylesheet" href="/assets/css/style.css">
+        <link rel="stylesheet" href="/assets/css/fonts.css">
+		<link rel="stylesheet" href="/assets/css/index.css">
 	</head>
 
 	<body>
-		<h1>Artists List</h1>
 
-		<form method="GET" action="/">
-    <input type="text" id="searchInput" name="q" placeholder="Rechercher..." value="{{.Query}}">
-    <button type="submit">Rechercher</button>
-</form>
+		<header>
+            <form id="filtersForm" action="/" method="GET">
+                <fieldset>
+					<legend>Number of Band Members</legend>
+					<div id="members-number" role="group" aria-label="Basic radio toggle button group">
+						<label for="m1">1</label>
+						<input type="radio" id="m1" name="members" value="1"
+							{{if eq .Filter.Members 1}}checked{{end}}>
+						<label for="m2">2</label>
+						<input type="radio" id="m2" name="members" value="2"
+							{{if eq .Filter.Members 2}}checked{{end}}>
+						<label for="m3">3</label>
+						<input type="radio" id="m3" name="members" value="3"
+							{{if eq .Filter.Members 3}}checked{{end}}>
+						<label for="m4">4</label>
+						<input type="radio" id="m4" name="members" value="4"
+							{{if eq .Filter.Members 4}}checked{{end}}>
+						<label for="m5">5</label>
+						<input type="radio" id="m5" name="members" value="5"
+							{{if eq .Filter.Members 5}}checked{{end}}>
+						<label for="m6">6</label>
+						<input type="radio" id="m6" name="members" value="6"
+							{{if eq .Filter.Members 6}}checked{{end}}>
+						<label for="m7">7</label>
+						<input type="radio" id="m7" name="members" value="7"
+							{{if eq .Filter.Members 7}}checked{{end}}>
+					</div>
+				</fieldset>
 
-{{if .Query}}
-    <h2>Résultats pour "{{.Query}}"</h2>
-    <div class="cards-container">
-    {{range .Suggestions}}
-        {{if and .Image .ID}}
-            <a href="/artist/{{.ID}}" class="card" >
-                <img src="{{.Image}}" alt="{{.ID}}" class="card-img">
-                <div class="card-body">
-                    <h2>{{.Value}} - {{.Type}}</h2>
-                </div>
-            </a>
-        {{else}}
-            <div class="card">
-                <div class="card-body">
-                    <h2>{{.Value}} - {{.Type}}</h2>
-                </div>
-            </div>
-        {{end}}
-    {{end}}
-    </div>
-{{else}}
-	<div class="cards-container">
-    {{range .Artists}}
-    <a href="/artist/{{.ID}}" class="card">
-        <img src="{{.Image}}" alt="{{.Name}}" class="card-img">
-        <div class="card-body">
-            <h2>{{.Name}}</h2>
-            <p>First album : {{.FirstAlbum}}</p>
-            <p>Creation : {{.CreationDate}}</p>
-        </div>
-    </a>
-    {{end}}
-</div>
-{{end}}
-</body>
+				<fieldset>
+					<legend>Band Creation Year</legend>
+					<label for="creationStart">between... </label>
+					<input type="range" id="creationStart" name="creationStart" 
+						min="1925" max="2025" step="1"
+						value="{{.Filter.CreationStart}}"
+						oninput="creationStartOutput.value = this.value">
+					<output id="creationStartOutput" for="creationStart">{{.Filter.CreationStart}}</output>
+					<label for="creationEnd">...and </label>
+					<input type="range" id="creationEnd" name="creationEnd" min="1925" max="2025" step="1"
+						value="{{.Filter.CreationEnd}}"
+						oninput="creationEndOutput.value = this.value">
+					<output id="creationEndOutput" for="creationEnd">{{.Filter.CreationEnd}}</output>
+				</fieldset>
+
+				<fieldset>
+					<legend>First Album Release Date</legend>
+					<label for="firstAlbumStart">between... </label>
+					<input type="range" id="firstAlbumStart" name="firstAlbumStart" min="1925" max="2025" step="1"
+						value="{{.Filter.FirstAlbumStart}}"
+						oninput="firstAlbumStartOutput.value = this.value">
+					<output id="firstAlbumStartOutput" for="firstAlbumStart">{{.Filter.FirstAlbumStart}}</output>
+					<label for="firstAlbumEnd">...and </label>
+					<input type="range" id="firstAlbumEnd" name="firstAlbumEnd" min="1925" max="2025" step="1"
+						value="{{.Filter.FirstAlbumEnd}}"
+					oninput="firstAlbumEndOutput.value = this.value">
+					<output id="firstAlbumEndOutput" for="firstAlbumEnd">{{.Filter.FirstAlbumEnd}}</output>
+				</fieldset>
+
+				<fieldset>
+					<legend>Concert Locations</legend>
+					<div>
+						<label for="country">Country</label>
+						<select id="country" name="country">
+							<option value="">All</option>
+							<option value="USA" {{if eq .Filter.Country "USA"}}selected{{end}}>USA</option>
+							<option value="France" {{if eq .Filter.Country "France"}}selected{{end}}>France</option>
+							<option value="Germany" {{if eq .Filter.Country "Germany"}}selected{{end}}>Germany</option>
+						</select>
+					</div>
+					<div>
+						<label for="subCountry">State/Region/City</label>
+						<select id="subCountry" name="subCountry" {{if eq .Filter.Country ""}}disabled{{end}}>
+							<option value="">All</option>
+							{{/* ...options dynamiques selon .Country */}}
+						</select>
+					</div>
+				</fieldset>
+				<button type="submit">Apply</button>
+            </form>
+		</header>
+
+		<main>
+			<div>
+				<div id="settings">
+					<div id="logo">- L O G O -</div>
+					<div>
+						<button id="toggle-butt">Filters</button>
+						<form id="searchForm" action="/" method="GET">
+							<input type="search" name="q" placeholder="Search" value="{{.Filter.Search}}">
+							<button type="submit">Search</button>
+						</form>
+					</div>
+				</div>
+				<div id="cards-container">
+					{{range .Artists}}
+					<a href="/artist/{{.ID}}" class="card">
+						<div class="card-img1" style="background-image: url('{{.Image}}');">
+							<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+						</div>
+						<div class="card-txt">
+							<p>{{.Name}}</p>
+							{{/*<h2>{{.Name}}</h2>*/}}
+							{{/*<p>First album : {{.FirstAlbum}}</p>*/}}
+							{{/*<p>Creation : {{.CreationDate}}</p>*/}}
+						</div>
+					</a>
+                    {{else}}
+                        <p>No Matches...</p>
+					{{end}}
+				</div>
+			</div>
+		</main>
+		<footer><p>DEBUG : {{len .Artists}} artistes</p></footer>
+
+	</body>
+
+	<script>
+		const header = document.querySelector('header');
+		const togbutt = document.querySelector('#toggle-butt');
+
+		togbutt.addEventListener('click', () => {
+			header.classList.toggle('expanded');
+		});
+	</script>
+
 </html>
 
 <!--<script>

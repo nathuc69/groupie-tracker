@@ -1,113 +1,156 @@
 package handlers
 
 import (
-	"fmt"
 	"groupie-tracker/api"
 	"html/template"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
 )
 
-// Template partagé
+// traitement du template Index, dans tpl:
 var tpl = template.Must(template.ParseFiles("templates/index.html"))
 
-// Index sert la page d’accueil en récupérant la liste d’artistes
-func Index(w http.ResponseWriter, r *http.Request, Artists []api.Artist) {
-	/*locs, err := api.FetchLocationsSearch("https://groupietrackers.herokuapp.com/api/locations")
-	if err != nil {
-		RenderError(w, 502, "Unable to load locations")
+// FILTER contient les valeurs du formulaire
+type Filter struct {
+	Members         int
+	CreationStart   int
+	CreationEnd     int
+	FirstAlbumStart int
+	FirstAlbumEnd   int
+	Country         string
+	SubCountry      string
+	Search          string
+}
+
+// PAGEDATA : artistes filtrés + valeurs du filtre pour le template
+type PageData struct {
+	Artists []api.Artist
+	Filter  Filter
+}
+
+// PARSEFILTERS extrait et convertit les query params
+func parseFilters(r *http.Request) Filter {
+	q := r.URL.Query()
+	toInt := func(key string, def int) int {
+		if s := q.Get(key); s != "" {
+			if v, err := strconv.Atoi(s); err == nil {
+				return v
+			}
+		}
+		return def
+	}
+
+	return Filter{
+		Members:         toInt("members", 0),
+		CreationStart:   toInt("creationStart", 1925),
+		CreationEnd:     toInt("creationEnd", 2025),
+		FirstAlbumStart: toInt("firstAlbumStart", 1925),
+		FirstAlbumEnd:   toInt("firstAlbumEnd", 2025),
+		Country:         q.Get("country"),
+		SubCountry:      q.Get("subCountry"),
+		Search:          q.Get("q"),
+	}
+}
+
+// FILTERARTISTS applique chaque critère
+func filterArtists(artists []api.Artist, f Filter) []api.Artist {
+	var filteredArtists []api.Artist
+
+	for _, a := range artists {
+		// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
+		/*if f.Search != "" &&
+			!strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
+			log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
+			continue
+		}*/
+		// Nbre de membres:
+		if f.Members != 0 && len(a.Members) != f.Members {
+			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
+			continue
+		}
+		// année de création:
+		if a.CreationDate < f.CreationStart ||
+			a.CreationDate > f.CreationEnd {
+			/*log.Printf("skip %q: création %d hors [%d–%d]\n",
+			a.Name, a.CreationDate, f.CreationStart, f.CreationEnd)*/
+			continue
+		}
+		// année du 1er album (on extrait l'année du format DD-MM-YYYY)!!:
+		parts := strings.Split(a.FirstAlbum, "-")
+		year, _ := strconv.Atoi(parts[2])
+		if year < f.FirstAlbumStart || year > f.FirstAlbumEnd {
+			/*log.Printf("skip %q: 1er album %d hors [%d–%d]\n",
+			a.Name, year, f.FirstAlbumStart, f.FirstAlbumEnd)*/
+			continue
+		}
+		// filtre incomplet sur 'country/subCountry'...
+		/*if f.Country != "" && a.location.Country != f.Country {
+					// ici, appeler api.FetchLocations(a.LocationsURL)...
+					// pour simplifier on l’omet ou on met en cache
+					log.Printf("skip %q: URL lieux %q ≠ pays %q\n",
+		                a.Name, a.LocationsURL, f.Country)
+					continue
+				}*/
+
+		filteredArtists = append(filteredArtists, a)
+	}
+	return filteredArtists
+}
+
+// INDEX (handler) sert la page d’accueil (route "/") en récupérant la liste d’artistes
+
+// V1 avant filtres... -------------------------------------------------------
+/*func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
+	if err := tpl.Execute(w, artists); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+	}
+}*/
+
+// ---------------------------------------------------------------------------
+
+// V2 avec filtres... --------------------------------------------------------
+func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
+
+	if r.URL.Path != "/" {
+		RenderError(w, http.StatusNotFound, "Page Not Found, The page you are looking for does not exist.")
 		return
+	}
+
+	// 1. on parse les filtres
+	f := parseFilters(r)
+	//log.Printf("Filters: %+v", f)
+
+	// 2. on récupère tous les artistes
+	/*artists, err := api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
+	  if err != nil {
+	  	http.Error(w, err.Error(), http.StatusInternalServerError)
+	  	return
+	  }*/
+	/*DEBUG*/
+	//log.Printf("Total artists: %d", len(artists))
+	/*DEBUG if len(artists) > 0 {
+		log.Printf("Premier artiste : %+v", artists[0])
 	}*/
 
-	query := strings.ToLower(r.URL.Query().Get("q"))
-	var suggestions []Suggestion
+	// 3. on filtre
+	filteredArtists := filterArtists(artists, f)
+	//fmt.Println("Nombre d'artistes filtrés :", len(filteredArtists))
+	/*DEBUG*/
+	/*if len(filteredArtists) > 0 {
+		log.Printf("Premier artiste : %+v", filteredArtists[1])
+	}*/
 
-	var artists []string
-	var members [][]string
-	var locations [][]string
-	var firstAlbums []string
-	var creationDates []int
+	// 4. on exécute le template avec la data
+	data := PageData{Artists: filteredArtists, Filter: f}
 
-	for i := 1; i < len(Artists)-1; i++ {
-
-		//test locations
-		Istr := strconv.Itoa(i)
-		loc, err := api.FetchLocations("https://groupietrackers.herokuapp.com/api/locations/" + Istr)
-		fmt.Println(Artists[i].ID)
-		if err != nil {
-			RenderError(w, 502, "Unable to load locations")
-			return
-		}
-
-		locations = append(locations, loc.Locations)
-		artists = append(artists, Artists[i].Name)
-		members = append(members, Artists[i].Members)
-		/*for _, locItem := range locs {
-			if locItem.ID == Artists[i].ID {
-				locations = append(locations, locItem.Locations...)
-				break
-			}
-		}*/
-		firstAlbums = append(firstAlbums, Artists[i].FirstAlbum)
-		creationDates = append(creationDates, Artists[i].CreationDate)
+	if err := tpl.Execute(w, data); err != nil {
+		log.Println(err.Error())
+		//http.Error(w, err.Error(), http.StatusInternalServerError)
+		RenderError(w, http.StatusInternalServerError, "-Test- internal server error")
+		return
 	}
-
-	if query != "" {
-		for i, a := range artists {
-			if strings.Contains(strings.ToLower(a), query) {
-				suggestions = append(suggestions, Suggestion{Value: a, Type: "artist/band", Image: Artists[i].Image, ID: Artists[i].ID})
-			}
-		}
-		for i, m := range members {
-			if len(m) == 1 {
-				fmt.Println(len(m))
-				continue
-			} else {
-				for _, m2 := range m {
-					if strings.Contains(strings.ToLower(m2), query) {
-						suggestions = append(suggestions, Suggestion{Value: m2, Type: "member", Image: Artists[i].Image, ID: Artists[i].ID})
-					}
-				}
-			}
-		}
-		for i, l := range locations {
-			for _, l2 := range l {
-				if strings.Contains(strings.ToLower(l2), query) {
-					suggestions = append(suggestions, Suggestion{Value: l2, Type: "location", Image: Artists[i].Image, ID: Artists[i].ID})
-				}
-			}
-			for i, f := range firstAlbums {
-				if strings.Contains(strings.ToLower(f), query) {
-					suggestions = append(suggestions, Suggestion{Value: f, Type: "first album date", Image: Artists[i].Image, ID: Artists[i].ID})
-				}
-			}
-			for i, c := range creationDates {
-				str := strconv.Itoa(c)
-				if strings.Contains(strings.ToLower(str), query) {
-					suggestions = append(suggestions, Suggestion{Value: str, Type: "creation date", Image: Artists[i].Image, ID: Artists[i].ID})
-				}
-			}
-		}
-
-		tmpl := template.Must(template.ParseFiles("templates/search.html"))
-		tmpl.Execute(w, SearchPageData{
-			Query:       r.URL.Query().Get("q"),
-			Suggestions: suggestions,
-		})
-	}
-
-	// --- Passe tout au template ---
-	data := struct {
-		Artists     []api.Artist
-		Query       string
-		Suggestions []Suggestion
-	}{
-		Artists:     Artists,
-		Query:       r.URL.Query().Get("q"),
-		Suggestions: suggestions,
-	}
-
-	tpl := template.Must(template.ParseFiles("templates/index.html"))
-	tpl.Execute(w, data)
 }
+
+// ---------------------------------------------------------------------------
