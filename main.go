@@ -39,6 +39,10 @@ func main() {
 		}
 	})
 
+	mux.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
+		handlers.SearchHandler(w, r, artists)
+	})
+
 	// Fichiers statiques (CSS, JS, images…)
 	fs := http.FileServer(http.Dir("templates/assets"))
 	mux.Handle("/assets/", http.StripPrefix("/assets/", fs))

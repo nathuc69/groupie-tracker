@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"html/template"
+	"log"
 	"net/http"
 )
 
@@ -25,5 +26,6 @@ func RenderError(w http.ResponseWriter, statusCode int, message string) {
 	if err := template.Must(template.ParseFiles("templates/error.html")).Execute(w, errorData); err != nil {
 		// Fallback en cas d'erreur lors du rendu du template
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		log.Printf("Error fetching locations: %v", err)
 	}
 }

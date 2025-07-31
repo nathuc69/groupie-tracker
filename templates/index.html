@@ -9,17 +9,60 @@
 
 	<body>
 		<h1>Artists List</h1>
-		<div class="cards-container">
-			{{range .}}
-			<a href="/artist/{{.ID}}" class="card">
-				<img src="{{.Image}}" alt="{{.Name}}" class="card-img">
-				<div class="card-body">
-					<h2>{{.Name}}</h2>
-					<p>First album : {{.FirstAlbum}}</p>
-					<p>Creation : {{.CreationDate}}</p>
-				</div>
-			</a>
-			{{end}}
-		</div>
+
+		<form method="GET" action="/">
+    <input type="text" id="searchInput" name="q" placeholder="Rechercher..." value="{{.Query}}">
+    <button type="submit">Rechercher</button>
+</form>
+
+{{if .Query}}
+    <h2>Résultats pour "{{.Query}}"</h2>
+    <div class="cards-container">
+    {{range .Suggestions}}
+        {{if and .Image .ID}}
+            <a href="/artist/{{.ID}}" class="card" >
+                <img src="{{.Image}}" alt="{{.ID}}" class="card-img">
+                <div class="card-body">
+                    <h2>{{.Value}} - {{.Type}}</h2>
+                </div>
+            </a>
+        {{else}}
+            <div class="card">
+                <div class="card-body">
+                    <h2>{{.Value}} - {{.Type}}</h2>
+                </div>
+            </div>
+        {{end}}
+    {{end}}
+    </div>
+{{else}}
+	<div class="cards-container">
+    {{range .Artists}}
+    <a href="/artist/{{.ID}}" class="card">
+        <img src="{{.Image}}" alt="{{.Name}}" class="card-img">
+        <div class="card-body">
+            <h2>{{.Name}}</h2>
+            <p>First album : {{.FirstAlbum}}</p>
+            <p>Creation : {{.CreationDate}}</p>
+        </div>
+    </a>
+    {{end}}
+</div>
+{{end}}
 </body>
 </html>
+
+<!--<script>
+document.getElementById('searchInput').addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    const cards = document.querySelectorAll('#artistsList .card');
+    cards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        if (name.includes(query)) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+</script>-->
