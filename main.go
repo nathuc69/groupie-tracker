@@ -10,22 +10,24 @@ import (
 var artists []api.Artist
 
 func main() {
-	var err error
-	artists, err = api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
-
 	mux := http.NewServeMux()
 
+	var err error
+	artists, err = api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
 	//Route pour la page d'erreur
 	if err != nil {
 		mux.HandleFunc("/errors/", func(w http.ResponseWriter, r *http.Request) {
 			handlers.RenderError(w, 500, "Can't load data :")
 		})
+		//log.Fatalf("Impossible de charger les artistes au démarrage : %v", err)
 	}
+	//log.Printf("DEBUG : Fetch initial → %d artistes récupérés", len(artists))
 
 	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" {
 			handlers.Index(w, r, artists)
+			// handlers.Index(w, r)
 			return
 		}
 		handlers.RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")

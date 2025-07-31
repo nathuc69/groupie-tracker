@@ -4,14 +4,149 @@ import (
 	"groupie-tracker/api"
 	"html/template"
 	"net/http"
+	"strconv"
+	"strings"
 )
 
-// traitement du template Index, dans tpl
-var tpl = template.Must(template.ParseFiles("templates/index.html"))
+// traitement du template Index, dans tpl:
+/*var tpl = template.Must(template.ParseFiles("templates/index.html"))*/
+// traitement de tous les templates html, dans tpl:
+var (
+	tpl = template.Must(template.
+		ParseFiles("templates/index.html")).
+		ParseGlob("templates/partials/*.html")
+)
 
-// Index sert la page d’accueil en récupérant la liste d’artistes
-func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
+// FILTER contient les valeurs du formulaire
+type Filter struct {
+	Members         int
+	CreationStart   int
+	CreationEnd     int
+	FirstAlbumStart int
+	FirstAlbumEnd   int
+	Country         string
+	SubCountry      string
+	Search          string
+}
+
+// PAGEDATA : artistes filtrés + valeurs du filtre pour le template
+type PageData struct {
+	Artists []api.Artist
+	Filter  Filter
+}
+
+// PARSEFILTERS extrait et convertit les query params
+func parseFilters(r *http.Request) Filter {
+	q := r.URL.Query()
+	toInt := func(key string, def int) int {
+		if s := q.Get(key); s != "" {
+			if v, err := strconv.Atoi(s); err == nil {
+				return v
+			}
+		}
+		return def
+	}
+
+	return Filter{
+		Members:         toInt("members", 0),
+		CreationStart:   toInt("creationStart", 1925),
+		CreationEnd:     toInt("creationEnd", 2025),
+		FirstAlbumStart: toInt("firstAlbumStart", 1925),
+		FirstAlbumEnd:   toInt("firstAlbumEnd", 2025),
+		Country:         q.Get("country"),
+		SubCountry:      q.Get("subCountry"),
+		Search:          q.Get("q"),
+	}
+}
+
+// FILTERARTISTS applique chaque critère
+func filterArtists(artists []api.Artist, f Filter) []api.Artist {
+	var filteredArtists []api.Artist
+
+	for _, a := range artists {
+		// recherche textuelle
+		/*if f.Search != "" &&
+			!strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
+			log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
+			continue
+		}*/
+		// Nbre de membres
+		if f.Members != 0 && len(a.Members) != f.Members {
+			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
+			continue
+		}
+		// année de création
+		if a.CreationDate < f.CreationStart ||
+			a.CreationDate > f.CreationEnd {
+			/*log.Printf("skip %q: création %d hors [%d–%d]\n",
+			a.Name, a.CreationDate, f.CreationStart, f.CreationEnd)*/
+			continue
+		}
+		// année du 1er album (on extrait l'année du format YYYY-MM-DD)
+		parts := strings.Split(a.FirstAlbum, "-")
+		year, _ := strconv.Atoi(parts[2])
+		if year < f.FirstAlbumStart || year > f.FirstAlbumEnd {
+			/*log.Printf("skip %q: 1er album %d hors [%d–%d]\n",
+			a.Name, year, f.FirstAlbumStart, f.FirstAlbumEnd)*/
+			continue
+		}
+		// filtre sur country/subCountry si nécessaire
+		/*if f.Country != "" && a.location.Country != f.Country {
+					// ici, appeler api.FetchLocations(a.LocationsURL)...
+					// pour simplifier on l’omet ou on met en cache
+					log.Printf("skip %q: URL lieux %q ≠ pays %q\n",
+		                a.Name, a.LocationsURL, f.Country)
+					continue
+				}*/
+
+		filteredArtists = append(filteredArtists, a)
+	}
+	return filteredArtists
+}
+
+// INDEX (handler) sert la page d’accueil (route "/") en récupérant la liste d’artistes
+
+// V1 avant filtres... -------------------------------------------------------
+/*func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	if err := tpl.Execute(w, artists); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
+}*/
+// ---------------------------------------------------------------------------
+
+// V2 avec filtres... --------------------------------------------------------
+func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
+	// 1. on parse les filtres
+	f := parseFilters(r)
+	//log.Printf("Filters: %+v", f)
+
+	// 2. on récupère tous les artistes
+	/*artists, err := api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}*/
+	/*DEBUG*/
+	//log.Printf("Total artists: %d", len(artists))
+	/*DEBUG if len(artists) > 0 {
+		log.Printf("Premier artiste : %+v", artists[0])
+	}*/
+
+	// 3. on filtre
+	filteredArtists := filterArtists(artists, f)
+	//fmt.Println("Nombre d'artistes filtrés :", len(filteredArtists))
+	/*DEBUG*/
+	/*if len(filteredArtists) > 0 {
+		log.Printf("Premier artiste : %+v", filteredArtists[1])
+	}*/
+
+	// 4. on exécute le template avec la data
+	data := PageData{Artists: filteredArtists, Filter: f}
+
+	if err := tpl.Execute(w, data); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
 }
+
+// ---------------------------------------------------------------------------
