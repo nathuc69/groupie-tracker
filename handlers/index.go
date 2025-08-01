@@ -24,10 +24,16 @@ type Filter struct {
 	Search          string
 }
 
+type SearchResult struct {
+	Status string
+	Value  string
+}
+
 // PAGEDATA : artistes filtrés + valeurs du filtre pour le template
 type PageData struct {
-	Artists []api.Artist
-	Filter  Filter
+	Artists     []api.Artist
+	Filter      Filter
+	ValueSearch SearchResult
 }
 
 // PARSEFILTERS extrait et convertit les query params
@@ -54,17 +60,34 @@ func parseFilters(r *http.Request) Filter {
 	}
 }
 
+func Searchbar(artists []api.Artist, f Filter) ([]api.Artist, []SearchResult) {
+	var filteredArtists []api.Artist
+	var ValueSearch []SearchResult
+
+	for _, a := range artists {
+		for _, m := range a.Members {
+			// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
+			if f.Search != "" && !strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
+				continue
+			} else if f.Search == "" && !strings.Contains(strings.ToLower(m), strings.ToLower(f.Search)) && len(a.Members) != 1 {
+				continue
+			}
+			filteredArtists = append(filteredArtists, a)
+		}
+	}
+	return filteredArtists, ValueSearch
+}
+
 // FILTERARTISTS applique chaque critère
 func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 	var filteredArtists []api.Artist
 
 	for _, a := range artists {
 		// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
-		/*if f.Search != "" &&
-			!strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
-			log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
+		if f.Search != "" && !strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
+			//log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
 			continue
-		}*/
+		}
 		// Nbre de membres:
 		if f.Members != 0 && len(a.Members) != f.Members {
 			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
