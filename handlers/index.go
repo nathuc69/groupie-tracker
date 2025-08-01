@@ -33,7 +33,7 @@ type SearchResult struct {
 type PageData struct {
 	Artists     []api.Artist
 	Filter      Filter
-	ValueSearch SearchResult
+	ValueSearch []SearchResult
 }
 
 // PARSEFILTERS extrait et convertit les query params
@@ -64,17 +64,61 @@ func Searchbar(artists []api.Artist, f Filter) ([]api.Artist, []SearchResult) {
 	var filteredArtists []api.Artist
 	var ValueSearch []SearchResult
 
+	if f.Search == "" {
+		return artists, ValueSearch
+	}
+
 	for _, a := range artists {
-		for _, m := range a.Members {
-			// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
-			if f.Search != "" && !strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
-				continue
-			} else if f.Search == "" && !strings.Contains(strings.ToLower(m), strings.ToLower(f.Search)) && len(a.Members) != 1 {
-				continue
-			}
+
+		location, err := api.FetchLocations(a.LocationsURL)
+
+		if err != nil {
+			log.Printf("Error fetching locations for artist %s: %v", a.Name, err)
+			continue
+		}
+		// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
+		if f.Search != "" && strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
+			ValueSearch = append(ValueSearch, SearchResult{Status: "Artist/band", Value: a.Name})
 			filteredArtists = append(filteredArtists, a)
+
+			log.Printf(a.Name)
+			//continue
+		}
+		for _, m := range a.Members {
+			if f.Search != "" && strings.Contains(strings.ToLower(m), strings.ToLower(f.Search)) && len(a.Members) != 1 {
+				ValueSearch = append(ValueSearch, SearchResult{Status: "Member", Value: m})
+				filteredArtists = append(filteredArtists, a)
+
+				log.Printf("Member: test")
+				log.Printf(m)
+				//continue
+			}
+		}
+		if f.Search != "" && strings.Contains(strings.ToLower(a.FirstAlbum), strings.ToLower(f.Search)) {
+			ValueSearch = append(ValueSearch, SearchResult{Status: "First album", Value: a.FirstAlbum})
+			filteredArtists = append(filteredArtists, a)
+
+			log.Printf(a.FirstAlbum)
+			//continue
+		}
+		if f.Search != "" && strings.Contains(strings.ToLower(strconv.Itoa(a.CreationDate)), strings.ToLower(f.Search)) {
+			ValueSearch = append(ValueSearch, SearchResult{Status: "Creation date", Value: strconv.Itoa(a.CreationDate)})
+			log.Printf(strconv.Itoa(a.CreationDate))
+			filteredArtists = append(filteredArtists, a)
+
+			//continue
+		}
+		for _, loc := range location.Locations {
+			if f.Search != "" && strings.Contains(strings.ToLower(loc), strings.ToLower(f.Search)) {
+				ValueSearch = append(ValueSearch, SearchResult{Status: "Country", Value: loc})
+				filteredArtists = append(filteredArtists, a)
+
+				log.Printf(loc)
+				//continue
+			}
 		}
 	}
+
 	return filteredArtists, ValueSearch
 }
 
@@ -83,11 +127,7 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 	var filteredArtists []api.Artist
 
 	for _, a := range artists {
-		// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
-		if f.Search != "" && !strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
-			//log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
-			continue
-		}
+
 		// Nbre de membres:
 		if f.Members != 0 && len(a.Members) != f.Members {
 			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
@@ -158,15 +198,17 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	}*/
 
 	// 3. on filtre
+	SearchA, resultbar := Searchbar(artists, f)
 	filteredArtists := filterArtists(artists, f)
+	filteredArtists = SearchA
+
 	//fmt.Println("Nombre d'artistes filtrés :", len(filteredArtists))
 	/*DEBUG*/
 	/*if len(filteredArtists) > 0 {
 		log.Printf("Premier artiste : %+v", filteredArtists[1])
 	}*/
-
 	// 4. on exécute le template avec la data
-	data := PageData{Artists: filteredArtists, Filter: f}
+	data := PageData{Artists: filteredArtists, Filter: f, ValueSearch: resultbar}
 
 	if err := tpl.Execute(w, data); err != nil {
 		log.Println(err.Error())
