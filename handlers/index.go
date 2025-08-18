@@ -82,7 +82,7 @@ func Searchbar(artists []api.Artist, f Filter) ([]api.Artist, []SearchResult) {
 			filteredArtists = append(filteredArtists, a)
 
 			log.Printf(a.Name)
-			//continue
+			continue
 		}
 		for _, m := range a.Members {
 			if f.Search != "" && strings.Contains(strings.ToLower(m), strings.ToLower(f.Search)) && len(a.Members) != 1 {
@@ -91,7 +91,7 @@ func Searchbar(artists []api.Artist, f Filter) ([]api.Artist, []SearchResult) {
 
 				log.Printf("Member: test")
 				log.Printf(m)
-				//continue
+				continue
 			}
 		}
 		if f.Search != "" && strings.Contains(strings.ToLower(a.FirstAlbum), strings.ToLower(f.Search)) {
@@ -99,14 +99,14 @@ func Searchbar(artists []api.Artist, f Filter) ([]api.Artist, []SearchResult) {
 			filteredArtists = append(filteredArtists, a)
 
 			log.Printf(a.FirstAlbum)
-			//continue
+			continue
 		}
 		if f.Search != "" && strings.Contains(strings.ToLower(strconv.Itoa(a.CreationDate)), strings.ToLower(f.Search)) {
 			ValueSearch = append(ValueSearch, SearchResult{Status: "Creation date", Value: strconv.Itoa(a.CreationDate)})
 			log.Printf(strconv.Itoa(a.CreationDate))
 			filteredArtists = append(filteredArtists, a)
 
-			//continue
+			continue
 		}
 		for _, loc := range location.Locations {
 			if f.Search != "" && strings.Contains(strings.ToLower(loc), strings.ToLower(f.Search)) {
@@ -114,7 +114,7 @@ func Searchbar(artists []api.Artist, f Filter) ([]api.Artist, []SearchResult) {
 				filteredArtists = append(filteredArtists, a)
 
 				log.Printf(loc)
-				//continue
+				continue
 			}
 		}
 	}
