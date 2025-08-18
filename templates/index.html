@@ -16,28 +16,32 @@
                 <fieldset>
 					<legend>Number of Band Members</legend>
 					<div id="members-number" role="group" aria-label="Basic radio toggle button group">
-						<label for="m1">1</label>
-						<input type="radio" id="m1" name="members" value="1"
-							{{if eq .Filter.Members 1}}checked{{end}}>
-						<label for="m2">2</label>
-						<input type="radio" id="m2" name="members" value="2"
-							{{if eq .Filter.Members 2}}checked{{end}}>
-						<label for="m3">3</label>
-						<input type="radio" id="m3" name="members" value="3"
-							{{if eq .Filter.Members 3}}checked{{end}}>
-						<label for="m4">4</label>
-						<input type="radio" id="m4" name="members" value="4"
-							{{if eq .Filter.Members 4}}checked{{end}}>
-						<label for="m5">5</label>
-						<input type="radio" id="m5" name="members" value="5"
-							{{if eq .Filter.Members 5}}checked{{end}}>
-						<label for="m6">6</label>
-						<input type="radio" id="m6" name="members" value="6"
-							{{if eq .Filter.Members 6}}checked{{end}}>
-						<label for="m7">7</label>
-						<input type="radio" id="m7" name="members" value="7"
-							{{if eq .Filter.Members 7}}checked{{end}}>
+ 					   <label for="m1">1</label>
+    				   <input type="checkbox" id="m1" name="members" value="1"
+        					{{ range .Filter.Members }}{{ if eq . 1 }}checked{{ end }}{{ end }}>
+   					   <label for="m2">2</label>
+                       <input type="checkbox" id="m2" name="members" value="2"
+        					{{ range .Filter.Members }}{{ if eq . 2 }}checked{{ end }}{{ end }}>
+    					<label for="m3">3</label>
+    					<input type="checkbox" id="m3" name="members" value="3"
+        					{{ range .Filter.Members }}{{ if eq . 3 }}checked{{ end }}{{ end }}>
+    					<label for="m4">4</label>
+    					<input type="checkbox" id="m4" name="members" value="4"
+        					{{ range .Filter.Members }}{{ if eq . 4 }}checked{{ end }}{{ end }}>
+    					<label for="m5">5</label>
+    					<input type="checkbox" id="m5" name="members" value="5"
+        					{{ range .Filter.Members }}{{ if eq . 5 }}checked{{ end }}{{ end }}>
+    					<label for="m6">6</label>
+    					<input type="checkbox" id="m6" name="members" value="6"
+        					{{ range .Filter.Members }}{{ if eq . 6 }}checked{{ end }}{{ end }}>
+    					<label for="m7">7</label>
+    					<input type="checkbox" id="m7" name="members" value="7"
+        					{{ range .Filter.Members }}{{ if eq . 7 }}checked{{ end }}{{ end }}>
+						<label for="m8">8</label>
+						<input type="checkbox" id="m8" name="members" value="8"
+							{{ range .Filter.Members }}{{ if eq . 8 }}checked{{ end }}{{ end}}>
 					</div>
+
 				</fieldset>
 
 				<fieldset>

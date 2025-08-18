@@ -14,7 +14,7 @@ var tpl = template.Must(template.ParseFiles("templates/index.html"))
 
 // FILTER contient les valeurs du formulaire
 type Filter struct {
-	Members         int
+	Members         []int
 	CreationStart   int
 	CreationEnd     int
 	FirstAlbumStart int
@@ -42,8 +42,19 @@ func parseFilters(r *http.Request) Filter {
 		return def
 	}
 
+	// pour les champs avec plusieurs checkbox
+	toIntSlice := func(key string) []int {
+		var result []int
+		for _, s := range q[key] {
+			if v, err := strconv.Atoi(s); err == nil {
+				result = append(result, v)
+			}
+		}
+		return result
+	}
+
 	return Filter{
-		Members:         toInt("members", 0),
+		Members:         toIntSlice("members"),
 		CreationStart:   toInt("creationStart", 1925),
 		CreationEnd:     toInt("creationEnd", 2025),
 		FirstAlbumStart: toInt("firstAlbumStart", 1925),
@@ -66,10 +77,20 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 			continue
 		}*/
 		// Nbre de membres:
-		if f.Members != 0 && len(a.Members) != f.Members {
-			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
-			continue
+		// Si l'utilisateur a coché au moins une case
+		if len(f.Members) > 0 {
+			match := false
+			for _, m := range f.Members {
+				if len(a.Members) == m { // comparaison sécurisée int vs int
+					match = true
+					break
+				}
+			}
+			if !match {
+				continue // skip l'artiste
+			}
 		}
+
 		// année de création:
 		if a.CreationDate < f.CreationStart ||
 			a.CreationDate > f.CreationEnd {
