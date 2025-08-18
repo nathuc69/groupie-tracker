@@ -201,7 +201,7 @@ main > div:first-child {
     display: flex;
     flex-direction: column;
     justify-content: start;
-    align-items: center;
+    align-items: start;
 	/*z-index: 1;*/
 }
 
@@ -219,70 +219,63 @@ main > div:first-child::before {
 	z-index: -1;
 }
 
-#settings {
-	/*background-color: rgba(72, 61, 139, .3);*/
+#panel {
+	background-color: rgb(146, 143, 131);
 	width: 100%;
 	height: fit-content;
-	padding: 0;
-	border-radius: 41px;
-    display: flex;
-    justify-content: space-between;
-    align-items: top;
-}
-
-#logo {
-    /*background-color: rgba(165, 42, 42, .2);*/
-	background-image: url('../img/img_index/logo-GT_amp.webp');
-	background-size: contain;
-	background-position: top left;
-	background-repeat: no-repeat;
-    width: 594px; /*550px;*/ /*1300px*/
-    height: 432px; /*300px;*/ /*946px*/
-	margin: 20px 0 0 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#settings > div:nth-child(2) {
-    background-color: rgb(146, 143, 131);
+	padding: 18px;
+	border-radius: 14px 14px 6px 6px;
 	box-shadow: 
 	inset -3px 3px 5px 0 rgba(0,0,0,.8), 
 	inset -3px 6px 7px 0 rgba(0,0,0,.6),
 	0 2px 5px 0 rgba(0,0,0,.5), 
 	0 4px 8px 0 rgba(0,0,0,.4);
-    height: /*fit-content*/170px;
-    padding: 0;
-    /*border-top-right-radius: 20px;*/
-	border-radius: 6px 16px 6px 6px;
-    display: flex;
-	justify-content: end;
-    align-items: start;
-    flex-flow: row wrap;
+    /*display: flex;
+    justify-content: space-between;
+    align-items: top;*/
 }
 
-#tagline {
-	/*background-color: rgba(42, 165, 42, .2);*/
-	/*background-image: url('../img/img_index/KeepTrack.webp');
-	background-size: contain;
-	background-position: top right;
-	background-repeat: no-repeat;*/
-	height: 110px;
-	margin: 30px 0 30px 30px;
-	padding: 0;
+#panel > div:first-child {
+	background-color: rgba(0,0,0,.9);
+	/*height: fit-content;*/
+	/*height: 170px;*/
+	padding: 16px;
+	/*border-top-right-radius: 20px;*/
+	border-radius: 6px;
+	/*display: flex;
+	justify-content: end;
+	align-items: start;
+	flex-flow: row wrap;*/
+	display: grid;
+	grid-template-columns: auto, 1fr, 1fr, auto;
+	grid-gap: 10px;
+	grid-auto-rows: minmax(100px, auto);
 }
 
 #toggle-butt {
-    background-color: rgba(38, 243, 226, .2);
-	margin: 30px 0 30px 30px;
-    padding: 10px;
+	background-color: rgba(38, 243, 226, .2);
+	padding: 10px;
 	width: 80px;
-    height: 110px;
-    border: 1px solid rgba(211, 211, 211, .4);
-    flex-grow: inherit;
+	height: 110px;
+	border: 1px solid rgba(211, 211, 211, .4);
+	/*flex-grow: inherit;*/
+	grid-column: 1;
+	grid-row: 1 / 2;
 }
-#screenz {
-	/*background-color: rgba(154, 205, 50, .5);*/
+#toggle-butt::before {
+	content: "FILTERS";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: inherit;
+	height: 20px;
+	background-color: #033503;
+	color: white;
+	z-index: 2;
+}
+
+/*#screenz {
+	background-color: rgba(154, 205, 50, .5);
 	min-width: 260px;
 	border-top-right-radius: 20px;
 	padding: 0 30px 30px 0;
@@ -290,11 +283,25 @@ main > div:first-child::before {
 	flex-flow: column wrap;
 	justify-content: start;
     align-items: start;
+}*/
+
+#results {
+	/*background-color: #8bc34a;*/
+	padding: 0 20px;
+	display: flex;
+	justify-content: start;
+	grid-column: 2;
+	grid-row: 1;
 }
-#searchForm, #miniScreen2 {
+
+#searchForm {
     /*background-color: hotpink;*/
 	display: flex;
-	margin: 30px 0 0 30px;
+	justify-content: end;
+	padding: 0 20px;
+	/*margin: 30px 0 0 30px;*/
+	grid-column: 3;
+	grid-row: 1;
 }
 
 #miniScreen1,
@@ -382,6 +389,33 @@ main > div:first-child::before {
 	margin-left: 10px;
 }
 
+#tagline {
+	/*background-color: rgba(42, 165, 42, .2);*/
+	/*background-image: url('../img/img_index/KeepTrack.webp');
+	background-size: contain;
+	background-position: top right;
+	background-repeat: no-repeat;*/
+	height: 110px;
+	/*margin: 30px 0 30px 30px;
+	padding: 0;*/
+	grid-column: 4;
+	grid-row: 1 / 2;
+}
+
+#logo {
+    /*background-color: rgba(165, 42, 42, .2);*/
+	background-image: url('../img/img_index/logo-GT_amp.webp');
+	background-size: contain;
+	background-position: top left;
+	background-repeat: no-repeat;
+    width: 594px; /*550px;*/ /*1300px*/
+    height: 432px; /*300px;*/ /*946px*/
+	margin: 20px 0 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /**********************************************************************/
 
 /***CARDS**************************************************************/
@@ -411,7 +445,8 @@ main > div:first-child::before {
 	top: -60px;
 	left: -30px;
 	width: 360px;
-	height: 530px;
+	height: 540px;
+	/*background-color: violet;*/
 	background-position: center;
 	background-size: contain;
 	background-repeat: no-repeat;
@@ -423,7 +458,6 @@ main > div:first-child::before {
 #cards-container a:nth-child(5n+1),
 #cards-container a:nth-child(5n+5) {
     /*background-color: red;*/
-    
     font-family: 'handwriting-1';
     font-weight: bold;
     font-style: italic;
@@ -443,7 +477,6 @@ main > div:first-child::before {
 /*.B {*/
 #cards-container a:nth-child(5n+2) {
     /*background-color: blue;*/
-    
     font-family: 'handwriting-2';
     font-weight: normal;
     font-style: italic;
@@ -496,12 +529,9 @@ main > div:first-child::before {
 	background-color: rgb(196, 199, 203);
 }
 
-
 .card {
-    /*background-color: brown;*/
-    width: 300px;
-    height: 390px;
-	margin: 60px 30px 80px 30px;
+    background-color: brown;
+	margin: 60px 30px 90px 30px;
 	/*background-size: 360px 530px;
 	background-position: center;
     background-repeat: no-repeat;*/
@@ -540,8 +570,8 @@ main > div:first-child::before {
 }
 
 #noMatches {
-	width: 360px;
-	height: 530px;
+	width: 258px;
+	height: 391px;
 	margin: 0;
 	/*background-color: goldenrod;*/
 	background-image: url('../img/img_index/cards_nomatches.webp');

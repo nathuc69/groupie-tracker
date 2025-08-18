@@ -5,7 +5,7 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Groupie-Tracker</title>
-        <link rel="stylesheet" href="/assets/css/fonts.css">
+		<link rel="stylesheet" href="/assets/css/fonts.css">
 		<link rel="stylesheet" href="/assets/css/index.css">
 	</head>
 
@@ -100,26 +100,27 @@
 
 		<main>
 			<div>
-				<div id="settings">
-					<div id="logo"></div>
+				<div id="panel">
 					<div>
-						<img id="tagline" src="./assets/img/img_index/KeepTrack.webp" alt="Keep Track of your Favorite Bands on Tour !"/>
 						<button id="toggle-butt">Filters</button>
-                        <div id="screenz">
-							<form id="searchForm" action="/" method="GET">
-								<div id="miniScreen1">
-									<!--<div class="frontScreen"></div>-->
-									<input type="search" name="q" placeholder="Search" value="{{.Filter.Search}}">
-								</div>
-								<button type="submit">Search</button>
-							</form>
+						<div id="results">
+							<div>-O-</div>
 							<div id="miniScreen2">
-									<!--<div class="frontScreen"></div>-->
-									<p id="results">{{len .Artists}} artists found</p>
+										<!--<div class="frontScreen"></div>-->
+										<p id="results">{{len .Artists}} artists found</p>
 							</div>
 						</div>
+						<form id="searchForm" action="/" method="GET">
+							<div id="miniScreen1">
+								<!--<div class="frontScreen"></div>-->
+								<input type="search" name="q" placeholder="Search" value="{{.Filter.Search}}">
+							</div>
+							<button type="submit">-Q-</button>
+						</form>
+						<img id="tagline" src="./assets/img/img_index/KeepTrack.webp" alt="Keep Track of your Favorite Bands on Tour !"/>
 					</div>
 				</div>
+				<div id="logo"></div>
 				<div id="cards-container">
 					{{range .Artists}}
 					<a href="/artist/{{.ID}}" class="card">
@@ -133,9 +134,9 @@
 							{{/*<p>Creation : {{.CreationDate}}</p>*/}}
 						</div>
 					</a>
-                    {{else}}
-                    <!--<p>No Matches...</p>-->
-					<div id="noMatches" class="card"></div>
+					{{else}}
+					<!--<p>No Matches...</p>-->
+					<div id="noMatches"></div>
 					{{end}}
 				</div>
 			</div>
