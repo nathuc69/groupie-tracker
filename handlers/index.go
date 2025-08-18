@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// traitement du template Index, dans tpl:
+// Template principal
 var tpl = template.Must(template.ParseFiles("templates/index.html"))
 
 // FILTER contient les valeurs du formulaire
@@ -24,19 +24,34 @@ type Filter struct {
 	Search          string
 }
 
+// SearchResult : une correspondance trouvée
 type SearchResult struct {
 	Status string
 	Value  string
 }
 
-// PAGEDATA : artistes filtrés + valeurs du filtre pour le template
-type PageData struct {
-	Artists     []api.Artist
-	Filter      Filter
+// Card : un artiste + toutes ses correspondances trouvées
+type Card struct {
+	Artist      api.Artist
 	ValueSearch []SearchResult
 }
 
+// Suggestion : utilisé pour l’autocomplétion
+type Suggestion struct {
+	Artist      api.Artist
+	ValueSearch []SearchResult
+}
+
+// PageData : envoyé au template
+type PageData struct {
+	Artists []api.Artist // liste d’artistes filtrés (mode filtres)
+	Cards   []Card       // liste de cartes (mode recherche textuelle)
+	Filter  Filter       // filtres appliqués
+}
+
+// ---------------------------------------------------------------------------
 // PARSEFILTERS extrait et convertit les query params
+// ---------------------------------------------------------------------------
 func parseFilters(r *http.Request) Filter {
 	q := r.URL.Query()
 	toInt := func(key string, def int) int {
@@ -60,162 +75,126 @@ func parseFilters(r *http.Request) Filter {
 	}
 }
 
-func Searchbar(artists []api.Artist, f Filter) ([]api.Artist, []SearchResult) {
-	var filteredArtists []api.Artist
-	var ValueSearch []SearchResult
+// ---------------------------------------------------------------------------
+// SEARCHBAR : recherche textuelle (nom, membres, album, création, location)
+// ---------------------------------------------------------------------------
+func Searchbar(artists []api.Artist, f Filter) []Card {
+	var cards []Card
 
 	if f.Search == "" {
-		return artists, ValueSearch
+		return cards
 	}
+	search := strings.ToLower(f.Search)
 
 	for _, a := range artists {
+		var matches []SearchResult
 
-		location, err := api.FetchLocations(a.LocationsURL)
-
-		if err != nil {
-			log.Printf("Error fetching locations for artist %s: %v", a.Name, err)
-			continue
+		// Nom
+		if strings.Contains(strings.ToLower(a.Name), search) {
+			matches = append(matches, SearchResult{"Artist/band", a.Name})
 		}
-		// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
-		if f.Search != "" && strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
-			ValueSearch = append(ValueSearch, SearchResult{Status: "Artist/band", Value: a.Name})
-			filteredArtists = append(filteredArtists, a)
 
-			log.Printf(a.Name)
-			continue
-		}
+		// Membres
 		for _, m := range a.Members {
-			if f.Search != "" && strings.Contains(strings.ToLower(m), strings.ToLower(f.Search)) && len(a.Members) != 1 {
-				ValueSearch = append(ValueSearch, SearchResult{Status: "Member", Value: m})
-				filteredArtists = append(filteredArtists, a)
-
-				log.Printf("Member: test")
-				log.Printf(m)
-				continue
+			if strings.Contains(strings.ToLower(m), search) && len(a.Members) > 1 {
+				matches = append(matches, SearchResult{"Member", m})
 			}
 		}
-		if f.Search != "" && strings.Contains(strings.ToLower(a.FirstAlbum), strings.ToLower(f.Search)) {
-			ValueSearch = append(ValueSearch, SearchResult{Status: "First album", Value: a.FirstAlbum})
-			filteredArtists = append(filteredArtists, a)
 
-			log.Printf(a.FirstAlbum)
-			continue
+		// Premier album
+		if strings.Contains(strings.ToLower(a.FirstAlbum), search) {
+			matches = append(matches, SearchResult{"First album", a.FirstAlbum})
 		}
-		if f.Search != "" && strings.Contains(strings.ToLower(strconv.Itoa(a.CreationDate)), strings.ToLower(f.Search)) {
-			ValueSearch = append(ValueSearch, SearchResult{Status: "Creation date", Value: strconv.Itoa(a.CreationDate)})
-			log.Printf(strconv.Itoa(a.CreationDate))
-			filteredArtists = append(filteredArtists, a)
 
-			continue
+		// Date de création
+		if strings.Contains(strconv.Itoa(a.CreationDate), f.Search) {
+			matches = append(matches, SearchResult{"Creation date", strconv.Itoa(a.CreationDate)})
 		}
-		for _, loc := range location.Locations {
-			if f.Search != "" && strings.Contains(strings.ToLower(loc), strings.ToLower(f.Search)) {
-				ValueSearch = append(ValueSearch, SearchResult{Status: "Country", Value: loc})
-				filteredArtists = append(filteredArtists, a)
 
-				log.Printf(loc)
-				continue
+		// Locations
+		locations, _ := api.FetchLocations(a.LocationsURL)
+		for _, loc := range locations.Locations {
+			if strings.Contains(strings.ToLower(loc), search) {
+				matches = append(matches, SearchResult{"Location", loc})
 			}
+		}
+
+		// Si correspondances → créer une Card
+		if len(matches) > 0 {
+			cards = append(cards, Card{
+				Artist:      a,
+				ValueSearch: matches,
+			})
 		}
 	}
 
-	return filteredArtists, ValueSearch
+	return cards
 }
 
-// FILTERARTISTS applique chaque critère
+// ---------------------------------------------------------------------------
+// FILTERARTISTS applique les critères de filtrage
+// ---------------------------------------------------------------------------
 func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 	var filteredArtists []api.Artist
 
 	for _, a := range artists {
-
-		// Nbre de membres:
+		// Nbre de membres
 		if f.Members != 0 && len(a.Members) != f.Members {
-			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
 			continue
 		}
-		// année de création:
-		if a.CreationDate < f.CreationStart ||
-			a.CreationDate > f.CreationEnd {
-			/*log.Printf("skip %q: création %d hors [%d–%d]\n",
-			a.Name, a.CreationDate, f.CreationStart, f.CreationEnd)*/
+
+		// Année de création
+		if a.CreationDate < f.CreationStart || a.CreationDate > f.CreationEnd {
 			continue
 		}
-		// année du 1er album (on extrait l'année du format DD-MM-YYYY)!!:
+
+		// Année du 1er album (format DD-MM-YYYY)
 		parts := strings.Split(a.FirstAlbum, "-")
-		year, _ := strconv.Atoi(parts[2])
-		if year < f.FirstAlbumStart || year > f.FirstAlbumEnd {
-			/*log.Printf("skip %q: 1er album %d hors [%d–%d]\n",
-			a.Name, year, f.FirstAlbumStart, f.FirstAlbumEnd)*/
-			continue
-		}
-		// filtre incomplet sur 'country/subCountry'...
-		/*if f.Country != "" && a.location.Country != f.Country {
-					// ici, appeler api.FetchLocations(a.LocationsURL)...
-					// pour simplifier on l’omet ou on met en cache
-					log.Printf("skip %q: URL lieux %q ≠ pays %q\n",
-		                a.Name, a.LocationsURL, f.Country)
+		if len(parts) == 3 {
+			if year, err := strconv.Atoi(parts[2]); err == nil {
+				if year < f.FirstAlbumStart || year > f.FirstAlbumEnd {
 					continue
-				}*/
+				}
+			}
+		}
 
 		filteredArtists = append(filteredArtists, a)
 	}
 	return filteredArtists
 }
 
-// INDEX (handler) sert la page d’accueil (route "/") en récupérant la liste d’artistes
-
-// V1 avant filtres... -------------------------------------------------------
-/*func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
-	if err := tpl.Execute(w, artists); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-	}
-}*/
-
 // ---------------------------------------------------------------------------
-
-// V2 avec filtres... --------------------------------------------------------
+// INDEX : handler principal
+// ---------------------------------------------------------------------------
 func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
-
 	if r.URL.Path != "/" {
 		RenderError(w, http.StatusNotFound, "Page Not Found, The page you are looking for does not exist.")
 		return
 	}
 
-	// 1. on parse les filtres
+	// 1. parse filtres
 	f := parseFilters(r)
-	//log.Printf("Filters: %+v", f)
 
-	// 2. on récupère tous les artistes
-	/*artists, err := api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
-	  if err != nil {
-	  	http.Error(w, err.Error(), http.StatusInternalServerError)
-	  	return
-	  }*/
-	/*DEBUG*/
-	//log.Printf("Total artists: %d", len(artists))
-	/*DEBUG if len(artists) > 0 {
-		log.Printf("Premier artiste : %+v", artists[0])
-	}*/
+	// 2. si recherche textuelle → Searchbar
+	var cards []Card
+	var filteredArtists []api.Artist
+	if f.Search != "" {
+		cards = Searchbar(artists, f)
+	} else {
+		filteredArtists = filterArtists(artists, f)
+	}
 
-	// 3. on filtre
-	SearchA, resultbar := Searchbar(artists, f)
-	filteredArtists := filterArtists(artists, f)
-	filteredArtists = SearchA
+	// 3. préparer les données pour le template
+	data := PageData{
+		Artists: filteredArtists,
+		Cards:   cards,
+		Filter:  f,
+	}
 
-	//fmt.Println("Nombre d'artistes filtrés :", len(filteredArtists))
-	/*DEBUG*/
-	/*if len(filteredArtists) > 0 {
-		log.Printf("Premier artiste : %+v", filteredArtists[1])
-	}*/
-	// 4. on exécute le template avec la data
-	data := PageData{Artists: filteredArtists, Filter: f, ValueSearch: resultbar}
-
+	// 4. exécution du template
 	if err := tpl.Execute(w, data); err != nil {
 		log.Println(err.Error())
-		//http.Error(w, err.Error(), http.StatusInternalServerError)
-		RenderError(w, http.StatusInternalServerError, "-Test- internal server error")
+		RenderError(w, http.StatusInternalServerError, "Internal server error")
 		return
 	}
 }
-
-// ---------------------------------------------------------------------------

@@ -105,29 +105,33 @@
 					</div>
 				</div>
 				<div id="cards-container">
-					{{ range .ValueSearch }}
-					{{range $.Artists}}
+					{{if .Cards}}
+    				{{range .Cards}}
+    				<a href="/artist/{{.Artist.ID}}" class="card">
+        				<div class="card-img1" style="background-image: url('{{.Artist.Image}}');">
+            				<img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" class="card-img2">
+        				</div>
+        				<div class="card-txt">
+            				{{range .ValueSearch}}
+                			<p>{{.Status}} : {{.Value}}</p>
+            				{{end}}
+        				</div>
+   					 </a>
+    				{{else}}
+        			<p>No Matches...</p>
+    				{{end}}
+					{{else if .Artists}}
+					{{range .Artists}}
 					<a href="/artist/{{.ID}}" class="card">
-						<div class="card-img1" style="background-image: url('{{.Image}}');">
-							<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
-						</div>
-						<div class="card-txt">
-                				{{range $.ValueSearch}}
-                    				<p>{{.Status}} {{.Value}}</p>
-                				{{end}}
-							{{else}}
-								<p>{{.Name}}</p>
-								{{/*<h2>{{.Name}}</h2>*/}}
-								{{/*<p>First album : {{.FirstAlbum}}</p>*/}}
-								{{/*<p>Creation : {{.CreationDate}}</p>*/}}
-								{{/*<p>{{.Status}} : {{.Value}}</p>*/}}
-								{{end}}
-            				
-						</div>
-					</a>
-                    {{else}}
-                        <p>No Matches...</p>
-					{{end}}
+        				<div class="card-img1" style="background-image: url('{{.Image}}');">
+            				<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+        				</div>
+        				<div class="card-txt">
+                			<p>{{.Name}}</p>
+        				</div>
+   					 </a>
+					 {{end}}
+					 {{end}}
 				</div>
 			</div>
 		</main>
