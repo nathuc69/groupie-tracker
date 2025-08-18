@@ -105,17 +105,24 @@
 					</div>
 				</div>
 				<div id="cards-container">
-					{{range .Artists}}
+					{{ range .ValueSearch }}
+					{{range $.Artists}}
 					<a href="/artist/{{.ID}}" class="card">
 						<div class="card-img1" style="background-image: url('{{.Image}}');">
 							<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
 						</div>
 						<div class="card-txt">
-							<p>{{.Name}}</p>
-							{{/*<h2>{{.Name}}</h2>*/}}
-							{{/*<p>First album : {{.FirstAlbum}}</p>*/}}
-							{{/*<p>Creation : {{.CreationDate}}</p>*/}}
-							{{/*<p>{{.Status}} : {{.Value}}</p>*/}}
+                				{{range $.ValueSearch}}
+                    				<p>{{.Status}} {{.Value}}</p>
+                				{{end}}
+							{{else}}
+								<p>{{.Name}}</p>
+								{{/*<h2>{{.Name}}</h2>*/}}
+								{{/*<p>First album : {{.FirstAlbum}}</p>*/}}
+								{{/*<p>Creation : {{.CreationDate}}</p>*/}}
+								{{/*<p>{{.Status}} : {{.Value}}</p>*/}}
+								{{end}}
+            				
 						</div>
 					</a>
                     {{else}}
