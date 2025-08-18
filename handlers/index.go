@@ -26,8 +26,9 @@ type Filter struct {
 
 // PAGEDATA : artistes filtrés + valeurs du filtre pour le template
 type PageData struct {
-	Artists []api.Artist
-	Filter  Filter
+	Artists   []api.Artist
+	Filter    Filter
+	Locations []string
 }
 
 // PARSEFILTERS extrait et convertit les query params
@@ -66,7 +67,7 @@ func parseFilters(r *http.Request) Filter {
 }
 
 // FILTERARTISTS applique chaque critère
-func filterArtists(artists []api.Artist, f Filter) []api.Artist {
+func filterArtists(artists []api.Artist, f Filter, artistLocs map[int][]string) []api.Artist {
 	var filteredArtists []api.Artist
 
 	for _, a := range artists {
@@ -115,6 +116,20 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 					continue
 				}*/
 
+		if f.SubCountry != "" {
+			locs := artistLocs[a.ID]
+			found := false
+			for _, l := range locs {
+				if strings.EqualFold(strings.TrimSpace(l), strings.TrimSpace(f.SubCountry)) {
+					found = true
+					break
+				}
+			}
+			if !found {
+				continue
+			}
+		}
+
 		filteredArtists = append(filteredArtists, a)
 	}
 	return filteredArtists
@@ -132,7 +147,7 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 // ---------------------------------------------------------------------------
 
 // V2 avec filtres... --------------------------------------------------------
-func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
+func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist, allLocations []string, artistLocs map[int][]string) {
 
 	if r.URL.Path != "/" {
 		RenderError(w, http.StatusNotFound, "Page Not Found, The page you are looking for does not exist.")
@@ -156,7 +171,7 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	}*/
 
 	// 3. on filtre
-	filteredArtists := filterArtists(artists, f)
+	filteredArtists := filterArtists(artists, f, artistLocs)
 	//fmt.Println("Nombre d'artistes filtrés :", len(filteredArtists))
 	/*DEBUG*/
 	/*if len(filteredArtists) > 0 {
@@ -164,7 +179,7 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	}*/
 
 	// 4. on exécute le template avec la data
-	data := PageData{Artists: filteredArtists, Filter: f}
+	data := PageData{Artists: filteredArtists, Filter: f, Locations: allLocations}
 
 	if err := tpl.Execute(w, data); err != nil {
 		log.Println(err.Error())
