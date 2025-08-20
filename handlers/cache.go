@@ -6,23 +6,32 @@ import (
 	"strings"
 )
 
+// centralisation et organisation des lieux de concerts pour pouvoir les exploiter ailleurs
+// Triage par pays puis alphabétiquement
+
 // Data contient le cache des lieux
+// AllLocs est une slice qui contient l'intégralité des lieux
+// ArtistLocs est une map qui contient comme clé l'ID du groupe concerné et comme valeur une slice qui contient les lieux correspondant au groupe.
 type Data struct {
 	AllLocs    []string
 	ArtistLocs map[int][]string
 }
 
 // BuildLocations récupère et trie les lieux (par pays puis alphabétique)
+// seen sert à éviter les doublons dans allLocs, si c'est true, on n'ajoute pas le lieu dans allLocs
 func BuildLocations(artists []api.Artist) *Data {
 	allLocs := []string{}
 	artistLocs := make(map[int][]string)
 	seen := make(map[string]bool)
 
+	// Récupération des lieux, si elle échoue pour un artiste on passe au suivant
 	for _, a := range artists {
 		locs, err := api.FetchLocations(a.LocationsURL)
 		if err != nil {
 			continue
 		}
+		// Associe l'ID de l'artiste à sa liste de lieux dans la map artistLocs
+		// Utilise Seen pour vérifier si on a déjà vu le lieu, si jamais vu on l'ajoute à allLocs
 		artistLocs[a.ID] = locs.Locations
 		for _, l := range locs.Locations {
 			if !seen[l] {
@@ -33,6 +42,7 @@ func BuildLocations(artists []api.Artist) *Data {
 	}
 
 	// Tri par pays, puis alphabétique à l’intérieur du pays
+	// La fonction de comparaison doit retourner true si l'élément à la position i doit venir avant celui à la position j
 	sort.Slice(allLocs, func(i, j int) bool {
 		partsI := strings.Split(allLocs[i], "-")
 		partsJ := strings.Split(allLocs[j], "-")

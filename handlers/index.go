@@ -77,6 +77,7 @@ func filterArtists(artists []api.Artist, f Filter, artistLocs map[int][]string) 
 			log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
 			continue
 		}*/
+
 		// Nbre de membres:
 		// Si l'utilisateur a coché au moins une case
 		if len(f.Members) > 0 {
@@ -107,15 +108,12 @@ func filterArtists(artists []api.Artist, f Filter, artistLocs map[int][]string) 
 			a.Name, year, f.FirstAlbumStart, f.FirstAlbumEnd)*/
 			continue
 		}
-		// filtre incomplet sur 'country/subCountry'...
-		/*if f.Country != "" && a.location.Country != f.Country {
-					// ici, appeler api.FetchLocations(a.LocationsURL)...
-					// pour simplifier on l’omet ou on met en cache
-					log.Printf("skip %q: URL lieux %q ≠ pays %q\n",
-		                a.Name, a.LocationsURL, f.Country)
-					continue
-				}*/
 
+		// Si f.Subcountry est vide on applique pas de filtre
+		// On va chercher dans la carte artistLocs la liste des lieux pour l'artiste en cours (a.ID)
+		// On initialise une variable found pour savoir si on a trouvé un lieu qui correspond au filtre
+		// On parcourt tous les lieux de l'artiste et on compare les deux chaînes sans tenir compte des majuscules/minuscules
+		// Si un lieu correspond on arrête la boucle interne, si rien ne correspond on passe à l'artiste suivant
 		if f.SubCountry != "" {
 			locs := artistLocs[a.ID]
 			found := false
