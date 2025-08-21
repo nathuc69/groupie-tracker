@@ -23,7 +23,7 @@ func main() {
 	}
 	//log.Printf("DEBUG : Fetch initial → %d artistes récupérés", len(artists))
 
-	cacheData := handlers.BuildLocations(artists)
+	cacheData := api.BuildLocations(artists)
 
 	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
