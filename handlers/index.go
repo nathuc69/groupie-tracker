@@ -24,6 +24,17 @@ type Filter struct {
 	Search          string
 }
 
+var defaultFilter = Filter{
+	Members:         0,
+	CreationStart:   1950,
+	CreationEnd:     2025,
+	FirstAlbumStart: 1950,
+	FirstAlbumEnd:   2025,
+	Country:         "",
+	SubCountry:      "",
+	//Search:          "",
+}
+
 // PAGEDATA : artistes filtrés + valeurs du filtre pour le template
 type PageData struct {
 	Artists []api.Artist
@@ -44,14 +55,20 @@ func parseFilters(r *http.Request) Filter {
 
 	return Filter{
 		Members:         toInt("members", 0),
-		CreationStart:   toInt("creationStart", 1925),
+		CreationStart:   toInt("creationStart", 1950),
 		CreationEnd:     toInt("creationEnd", 2025),
-		FirstAlbumStart: toInt("firstAlbumStart", 1925),
+		FirstAlbumStart: toInt("firstAlbumStart", 1950),
 		FirstAlbumEnd:   toInt("firstAlbumEnd", 2025),
 		Country:         q.Get("country"),
 		SubCountry:      q.Get("subCountry"),
 		Search:          q.Get("q"),
 	}
+}
+
+// la méthode "HasFilters" renvoie 'true' si un des champs du formulaire diffère de sa valeur par défaut
+// ceci est utilisé pour l'effet de diode allumée
+func (f Filter) HasFilters() bool {
+	return f != defaultFilter
 }
 
 // FILTERARTISTS applique chaque critère
