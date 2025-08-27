@@ -14,7 +14,7 @@ var tpl = template.Must(template.ParseFiles("templates/index.html"))
 
 // FILTER contient les valeurs du formulaire
 type Filter struct {
-	Members         int
+	Members         []int
 	CreationStart   int
 	CreationEnd     int
 	FirstAlbumStart int
@@ -25,7 +25,7 @@ type Filter struct {
 }
 
 var defaultFilter = Filter{
-	Members:         0,
+	Members:         nil,
 	CreationStart:   1950,
 	CreationEnd:     2025,
 	FirstAlbumStart: 1950,
@@ -37,8 +37,9 @@ var defaultFilter = Filter{
 
 // PAGEDATA : artistes filtrés + valeurs du filtre pour le template
 type PageData struct {
-	Artists []api.Artist
-	Filter  Filter
+	Artists   []api.Artist
+	Filter    Filter
+	Locations []string
 }
 
 // PARSEFILTERS extrait et convertit les query params
@@ -53,8 +54,19 @@ func parseFilters(r *http.Request) Filter {
 		return def
 	}
 
+	// pour les champs avec plusieurs checkbox
+	toIntSlice := func(key string) []int {
+		var result []int
+		for _, s := range q[key] {
+			if v, err := strconv.Atoi(s); err == nil {
+				result = append(result, v)
+			}
+		}
+		return result
+	}
+
 	return Filter{
-		Members:         toInt("members", 0),
+		Members:         toIntSlice("members"),
 		CreationStart:   toInt("creationStart", 1950),
 		CreationEnd:     toInt("creationEnd", 2025),
 		FirstAlbumStart: toInt("firstAlbumStart", 1950),
@@ -68,11 +80,28 @@ func parseFilters(r *http.Request) Filter {
 // la méthode "HasFilters" renvoie 'true' si un des champs du formulaire diffère de sa valeur par défaut
 // ceci est utilisé pour l'effet de diode allumée
 func (f Filter) HasFilters() bool {
-	return f != defaultFilter
+	/*return f != defaultFilter*/
+	if len(f.Members) > 0 {
+		return true
+	}
+	if f.CreationStart != defaultFilter.CreationStart ||
+		f.CreationEnd != defaultFilter.CreationEnd ||
+		f.FirstAlbumStart != defaultFilter.FirstAlbumStart ||
+		f.FirstAlbumEnd != defaultFilter.FirstAlbumEnd {
+		return true
+	}
+	if f.Country != defaultFilter.Country ||
+		f.SubCountry != defaultFilter.SubCountry {
+		return true
+	}
+	if f.Search != defaultFilter.Search {
+		return true
+	}
+	return false
 }
 
 // FILTERARTISTS applique chaque critère
-func filterArtists(artists []api.Artist, f Filter) []api.Artist {
+func filterArtists(artists []api.Artist, f Filter, artistLocs map[int][]string) []api.Artist {
 	var filteredArtists []api.Artist
 
 	for _, a := range artists {
@@ -82,11 +111,22 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 			log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
 			continue
 		}*/
+
 		// Nbre de membres:
-		if f.Members != 0 && len(a.Members) != f.Members {
-			//log.Printf("skip %q: %d membres ≠ %d\n", a.Name, len(a.Members), f.Members)
-			continue
+		// Si l'utilisateur a coché au moins une case
+		if len(f.Members) > 0 {
+			match := false
+			for _, m := range f.Members {
+				if len(a.Members) == m { // comparaison sécurisée int vs int
+					match = true
+					break
+				}
+			}
+			if !match {
+				continue // skip l'artiste
+			}
 		}
+
 		// année de création:
 		if a.CreationDate < f.CreationStart ||
 			a.CreationDate > f.CreationEnd {
@@ -102,14 +142,25 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 			a.Name, year, f.FirstAlbumStart, f.FirstAlbumEnd)*/
 			continue
 		}
-		// filtre incomplet sur 'country/subCountry'...
-		/*if f.Country != "" && a.location.Country != f.Country {
-					// ici, appeler api.FetchLocations(a.LocationsURL)...
-					// pour simplifier on l’omet ou on met en cache
-					log.Printf("skip %q: URL lieux %q ≠ pays %q\n",
-		                a.Name, a.LocationsURL, f.Country)
-					continue
-				}*/
+
+		// Si f.Subcountry est vide on applique pas de filtre
+		// On va chercher dans la carte artistLocs la liste des lieux pour l'artiste en cours (a.ID)
+		// On initialise une variable found pour savoir si on a trouvé un lieu qui correspond au filtre
+		// On parcourt tous les lieux de l'artiste et on compare les deux chaînes sans tenir compte des majuscules/minuscules
+		// Si un lieu correspond on arrête la boucle interne, si rien ne correspond on passe à l'artiste suivant
+		if f.SubCountry != "" {
+			locs := artistLocs[a.ID]
+			found := false
+			for _, l := range locs {
+				if strings.EqualFold(strings.TrimSpace(l), strings.TrimSpace(f.SubCountry)) {
+					found = true
+					break
+				}
+			}
+			if !found {
+				continue
+			}
+		}
 
 		filteredArtists = append(filteredArtists, a)
 	}
@@ -128,7 +179,7 @@ func filterArtists(artists []api.Artist, f Filter) []api.Artist {
 // ---------------------------------------------------------------------------
 
 // V2 avec filtres... --------------------------------------------------------
-func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
+func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist, allLocations []string, artistLocs map[int][]string) {
 
 	if r.URL.Path != "/" {
 		RenderError(w, http.StatusNotFound, "Page Not Found, The page you are looking for does not exist.")
@@ -152,7 +203,7 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	}*/
 
 	// 3. on filtre
-	filteredArtists := filterArtists(artists, f)
+	filteredArtists := filterArtists(artists, f, artistLocs)
 	//fmt.Println("Nombre d'artistes filtrés :", len(filteredArtists))
 	/*DEBUG*/
 	/*if len(filteredArtists) > 0 {
@@ -160,7 +211,7 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	}*/
 
 	// 4. on exécute le template avec la data
-	data := PageData{Artists: filteredArtists, Filter: f}
+	data := PageData{Artists: filteredArtists, Filter: f, Locations: allLocations}
 
 	if err := tpl.Execute(w, data); err != nil {
 		log.Println(err.Error())

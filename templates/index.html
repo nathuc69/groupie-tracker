@@ -71,6 +71,7 @@
 							<p>8</p>
 						</label>
 					</div>
+
 				</fieldset>
 
 				<fieldset id="creation">
@@ -112,20 +113,13 @@
 				<fieldset id="concerts">
 					<legend>Concert Locations</legend>
 					<div>
-						<label for="country">Country</label>
-						<select id="country" name="country">
-							<option value="">All</option>
-							<option value="USA" {{if eq .Filter.Country "USA"}}selected{{end}}>USA</option>
-							<option value="France" {{if eq .Filter.Country "France"}}selected{{end}}>France</option>
-							<option value="Germany" {{if eq .Filter.Country "Germany"}}selected{{end}}>Germany</option>
-						</select>
-					</div>
-					<div>
-						<label for="subCountry">State/Region/City</label>
-						<select id="subCountry" name="subCountry" {{if eq .Filter.Country ""}}disabled{{end}}>
-							<option value="">All</option>
-							{{/* ...options dynamiques selon .Country */}}
-						</select>
+						<label for="subCountry">Location :</label>
+    				<select name="subCountry" id="subCountry">
+      					<option value="">-- Tous --</option>
+      					{{range .Locations}}
+        				<option value="{{.}}" {{if eq $.Filter.SubCountry .}}selected{{end}}>{{.}}</option>
+      					{{end}}
+    				</select>
 					</div>
 				</fieldset>
 				<button type="submit">Apply</button>
