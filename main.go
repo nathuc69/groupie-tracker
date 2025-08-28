@@ -29,6 +29,15 @@ func main() {
 		// handlers.Index(w, r)
 	})
 
+	/*mux.HandleFunc("/suggestions", func(w http.ResponseWriter, r *http.Request) {
+		if err != nil {
+			handlers.RenderError(w, 500, "Can't load data :")
+			return
+		} else {
+			handlers.Suggestions(w, r, artists)
+		}
+	})*/
+
 	// Route pour page 'Artist'
 	mux.HandleFunc("/artist/", func(w http.ResponseWriter, r *http.Request) {
 		if err != nil || len(artists) == 0 {

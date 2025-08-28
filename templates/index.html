@@ -89,6 +89,7 @@
 					</div>
 				</fieldset>
 				<button type="submit">Apply</button>
+				<a href="/">reset</a>
             </form>
 		</header>
 
@@ -99,41 +100,46 @@
 					<div>
 						<button id="toggle-butt">Filters</button>
 						<form id="searchForm" action="/" method="GET">
-							<input type="search" name="q" placeholder="Search" value="{{.Filter.Search}}">
-							<button type="submit">Search</button>
-						</form>
+    						<input type="search" id="search-input" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
+    						<datalist id="suggestions">
+								{{range .Suggestions}}
+            						<option value="{{.Texte}}">{{.Label}}</option>
+        						{{end}}
+   							</datalist>
+    						<button type="submit">Search</button>
+					</form>
 					</div>
 				</div>
 				<div id="cards-container">
-					{{if .Cards}}
-    				{{range .Cards}}
-    				<a href="/artist/{{.Artist.ID}}" class="card">
-        				<div class="card-img1" style="background-image: url('{{.Artist.Image}}');">
-            				<img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" class="card-img2">
-        				</div>
-        				<div class="card-txt">
-            				{{range .ValueSearch}}
-                			<p>{{.Status}} : {{.Value}}</p>
-            				{{end}}
-        				</div>
-   					 </a>
-    				{{else}}
-        			<p>No Matches...</p>
-    				{{end}}
-					{{else if .Artists}}
+
+			{{if .Cards}}
+				{{range .Cards}}
+						 <a href="/artist/{{.Artist.ID}}" class="card">
+                            <div class="card-img1" style="background-image: url('{{.Artist.Image}}');">
+                                <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" class="card-img2">
+                            </div>
+                            <div class="card-txt">
+                                <p>{{.Artist.Name}}</p>
+                            </div>
+                        </a>
+				{{end}}
+			{{else}}
+				{{if .Artists}}
 					{{range .Artists}}
-					<a href="/artist/{{.ID}}" class="card">
-        				<div class="card-img1" style="background-image: url('{{.Image}}');">
-            				<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
-        				</div>
-        				<div class="card-txt">
-                			<p>{{.Name}}</p>
-        				</div>
-   					 </a>
-					 {{end}}
-					 {{end}}
-				</div>
-			</div>
+							<a href="/artist/{{.ID}}" class="card">
+								<div class="card-img1" style="background-image: url('{{.Image}}');">
+									<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+								</div>
+								<div class="card-txt">
+									<p>{{.Name}}</p>
+								</div>
+							</a>
+					{{end}}
+				{{else}}
+					<p> No Artists Found... </p>
+				{{end}}
+			{{end}}
+        </div>
 		</main>
 		<footer><p>DEBUG : {{len .Artists}} artistes</p></footer>
 

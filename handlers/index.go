@@ -22,12 +22,14 @@ type Filter struct {
 	Country         string
 	SubCountry      string
 	Search          string
+	Type            string // "artist", "member", "album", "date", "location"
 }
 
 // SearchResult : une correspondance trouvée
 type SearchResult struct {
-	Status string
-	Value  string
+	Status string // affichage "Member", "Artist/band"...
+	Value  string // valeur trouvée
+	Type   string // clé technique : "artist", "member", "album", "date", "location"
 }
 
 // Card : un artiste + toutes ses correspondances trouvées
@@ -38,15 +40,16 @@ type Card struct {
 
 // Suggestion : utilisé pour l’autocomplétion
 type Suggestion struct {
-	Artist      api.Artist
-	ValueSearch []SearchResult
+	Texte string // texte à afficher dans la liste
+	Label string // texte à afficher dans la liste
 }
 
 // PageData : envoyé au template
 type PageData struct {
-	Artists []api.Artist // liste d’artistes filtrés (mode filtres)
-	Cards   []Card       // liste de cartes (mode recherche textuelle)
-	Filter  Filter       // filtres appliqués
+	Artists     []api.Artist // liste d’artistes filtrés (mode filtres)
+	Cards       []Card       // liste de cartes (mode recherche textuelle)
+	Filter      Filter       // filtres appliqués
+	Suggestions []Suggestion
 }
 
 // ---------------------------------------------------------------------------
@@ -72,6 +75,7 @@ func parseFilters(r *http.Request) Filter {
 		Country:         q.Get("country"),
 		SubCountry:      q.Get("subCountry"),
 		Search:          q.Get("q"),
+		Type:            q.Get("type"),
 	}
 }
 
@@ -86,40 +90,40 @@ func Searchbar(artists []api.Artist, f Filter) []Card {
 	}
 	search := strings.ToLower(f.Search)
 
+	// Sinon → recherche détaillée
 	for _, a := range artists {
 		var matches []SearchResult
 
 		// Nom
 		if strings.Contains(strings.ToLower(a.Name), search) {
-			matches = append(matches, SearchResult{"Artist/band", a.Name})
+			matches = append(matches, SearchResult{"Artist/band", a.Name, "artist"})
 		}
 
 		// Membres
 		for _, m := range a.Members {
-			if strings.Contains(strings.ToLower(m), search) && len(a.Members) > 1 {
-				matches = append(matches, SearchResult{"Member", m})
+			if strings.Contains(strings.ToLower(m), search) {
+				matches = append(matches, SearchResult{"Member", m, "member"})
 			}
 		}
 
 		// Premier album
 		if strings.Contains(strings.ToLower(a.FirstAlbum), search) {
-			matches = append(matches, SearchResult{"First album", a.FirstAlbum})
+			matches = append(matches, SearchResult{"First album", a.FirstAlbum, "album"})
 		}
 
 		// Date de création
 		if strings.Contains(strconv.Itoa(a.CreationDate), f.Search) {
-			matches = append(matches, SearchResult{"Creation date", strconv.Itoa(a.CreationDate)})
+			matches = append(matches, SearchResult{"Creation date", strconv.Itoa(a.CreationDate), "date"})
 		}
 
 		// Locations
 		locations, _ := api.FetchLocations(a.LocationsURL)
 		for _, loc := range locations.Locations {
 			if strings.Contains(strings.ToLower(loc), search) {
-				matches = append(matches, SearchResult{"Location", loc})
+				matches = append(matches, SearchResult{"Location", loc, "location"})
 			}
 		}
 
-		// Si correspondances → créer une Card
 		if len(matches) > 0 {
 			cards = append(cards, Card{
 				Artist:      a,
@@ -129,6 +133,51 @@ func Searchbar(artists []api.Artist, f Filter) []Card {
 	}
 
 	return cards
+}
+
+func Suggestions(artists []api.Artist) []Suggestion {
+	var suggestions []Suggestion
+
+	for _, artist := range artists {
+
+		Location, _ := api.FetchLocations(artist.LocationsURL)
+
+		// Suggestions pour : Groupe de Musique, Date de création du Groupe, Date de sortie du Premier Album.
+		suggestions = append(suggestions,
+			Suggestion{
+				Texte: artist.Name,
+				Label: "Band/Artist name", /*+ artist.Name*/
+			},
+			Suggestion{
+				Texte: strconv.Itoa(artist.CreationDate),
+				Label: "Creation date", /*+ artist.Name*/
+			},
+			Suggestion{
+				Texte: artist.FirstAlbum,
+				Label: "First album date", /*+ artist.Name*/
+			},
+		)
+
+		// Suggestions pour les membres du groupe.
+		if len(artist.Members) > 1 {
+			for _, member := range artist.Members {
+				suggestions = append(suggestions, Suggestion{
+					Texte: member,
+					Label: "Member", /*+ artist.Name*/
+				})
+			}
+		} else {
+			continue
+		}
+		// Suggestions pour les villes des concerts.
+		for _, city := range Location.Locations {
+			suggestions = append(suggestions, Suggestion{
+				Texte: city,
+				Label: "Concert location", /*+ artist.Name*/
+			})
+		}
+	}
+	return suggestions
 }
 
 // ---------------------------------------------------------------------------
@@ -175,7 +224,10 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 	// 1. parse filtres
 	f := parseFilters(r)
 
-	// 2. si recherche textuelle → Searchbar
+	// 2. suggestions pour le datalist
+	suggestions := Suggestions(artists)
+
+	// 3. si recherche textuelle → Searchbar
 	var cards []Card
 	var filteredArtists []api.Artist
 	if f.Search != "" {
@@ -184,14 +236,20 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 		filteredArtists = filterArtists(artists, f)
 	}
 
-	// 3. préparer les données pour le template
-	data := PageData{
-		Artists: filteredArtists,
-		Cards:   cards,
-		Filter:  f,
+	// 4. préparer les données pour le template
+	data := struct {
+		Artists     []api.Artist
+		Cards       []Card
+		Filter      Filter
+		Suggestions []Suggestion
+	}{
+		Artists:     filteredArtists,
+		Cards:       cards,
+		Filter:      f,
+		Suggestions: suggestions,
 	}
 
-	// 4. exécution du template
+	// 5. exécution du template
 	if err := tpl.Execute(w, data); err != nil {
 		log.Println(err.Error())
 		RenderError(w, http.StatusInternalServerError, "Internal server error")

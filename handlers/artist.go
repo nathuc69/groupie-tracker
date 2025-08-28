@@ -28,7 +28,7 @@ func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {
 
 	id, err := strconv.Atoi(parts[2])
 	if err != nil {
-		RenderError(w, 500, "Invalid ID")
+		RenderError(w, 404, "Page Not Found, The page you are looking for does not exist.")
 		/*log.Print(r.Method, " ", http.StatusInternalServerError, " ", r.URL.Path)*/
 		return
 	}
