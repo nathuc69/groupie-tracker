@@ -195,17 +195,10 @@ func Suggestions(artists []api.Artist) []Suggestion {
 // ---------------------------------------------------------------------------
 // FILTERARTISTS applique les critères de filtrage
 // ---------------------------------------------------------------------------
-// FILTERARTISTS applique chaque critère
 func filterArtists(artists []api.Artist, f Filter, artistLocs map[int][]string) []api.Artist {
 	var filteredArtists []api.Artist
 
 	for _, a := range artists {
-		// WARNING version JRAMOSCL incomplète de recherche textuelle 'Search':
-		/*if f.Search != "" &&
-			!strings.Contains(strings.ToLower(a.Name), strings.ToLower(f.Search)) {
-			log.Printf("skip %q: texte ne matche pas %q\n", a.Name, f.Search)
-			continue
-		}*/
 
 		// Nbre de membres:
 		// Si l'utilisateur a coché au moins une case
@@ -225,16 +218,12 @@ func filterArtists(artists []api.Artist, f Filter, artistLocs map[int][]string) 
 		// année de création:
 		if a.CreationDate < f.CreationStart ||
 			a.CreationDate > f.CreationEnd {
-			/*log.Printf("skip %q: création %d hors [%d–%d]\n",
-			a.Name, a.CreationDate, f.CreationStart, f.CreationEnd)*/
 			continue
 		}
 		// année du 1er album (on extrait l'année du format DD-MM-YYYY)!!:
 		parts := strings.Split(a.FirstAlbum, "-")
 		year, _ := strconv.Atoi(parts[2])
 		if year < f.FirstAlbumStart || year > f.FirstAlbumEnd {
-			/*log.Printf("skip %q: 1er album %d hors [%d–%d]\n",
-			a.Name, year, f.FirstAlbumStart, f.FirstAlbumEnd)*/
 			continue
 		}
 
@@ -265,8 +254,6 @@ func filterArtists(artists []api.Artist, f Filter, artistLocs map[int][]string) 
 // ---------------------------------------------------------------------------
 // INDEX : handler principal
 // ---------------------------------------------------------------------------
-
-// V2 avec filtres... --------------------------------------------------------
 func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist, allLocations []string, artistLocs map[int][]string) {
 
 	if r.URL.Path != "/" {
@@ -289,29 +276,7 @@ func Index(w http.ResponseWriter, r *http.Request, artists []api.Artist, allLoca
 		filteredArtists = filterArtists(artists, f, artistLocs)
 	}
 
-	// 5. exécution du template
-	//log.Printf("Filters: %+v", f)
-
-	// 2. on récupère tous les artistes
-	/*artists, err := api.FetchArtists("https://groupietrackers.herokuapp.com/api/artists")
-	  if err != nil {
-	  	http.Error(w, err.Error(), http.StatusInternalServerError)
-	  	return
-	  }*/
-	/*DEBUG*/
-	//log.Printf("Total artists: %d", len(artists))
-	/*DEBUG if len(artists) > 0 {
-		log.Printf("Premier artiste : %+v", artists[0])
-	}*/
-
-	// 3. on filtre
-	//fmt.Println("Nombre d'artistes filtrés :", len(filteredArtists))
-	/*DEBUG*/
-	/*if len(filteredArtists) > 0 {
-		log.Printf("Premier artiste : %+v", filteredArtists[1])
-	}*/
-
-	// 4. on exécute le template avec la data
+	// on exécute le template avec la data
 	data := struct {
 		Artists     []api.Artist
 		Cards       []Card

@@ -83,7 +83,8 @@ func BuildStaticMapURL(coords []Coord) string {
 	base := "https://maps.geoapify.com/v1/staticmap"
 	params := url.Values{}
 	params.Set("apiKey", "516cd2fbacbc465cb04c31ac4a3a8674")
-	params.Set("style", "klokantech-basic") // style valide
+	//params.Set("style", "klokantech-basic") // style valide
+	params.Set("style", "positron-red")
 	params.Set("width", "800")
 	params.Set("height", "400")
 
