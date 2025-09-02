@@ -83,7 +83,7 @@
 /******************************************/
 
 @font-face {
-    font-family: 'Oswald';
+    font-family: 'Oswald-m';
     src: url('../font/Oswald-Medium.eot');
     src: url('../font/Oswald-Medium.eot?#iefix') format('embedded-opentype'),
         url('../font/Oswald-Medium.woff2') format('woff2'),
@@ -96,7 +96,7 @@
 }
 
 @font-face {
-    font-family: 'Oswald';
+    font-family: 'Oswald-sb';
     src: url('../font/Oswald-SemiBold.eot');
     src: url('../font/Oswald-SemiBold.eot?#iefix') format('embedded-opentype'),
         url('../font/Oswald-SemiBold.woff2') format('woff2'),
@@ -109,7 +109,7 @@
 }
 
 @font-face {
-    font-family: 'Oswald';
+    font-family: 'Oswald-b';
     src: url('../font/Oswald-Bold.eot');
     src: url('../font/Oswald-Bold.eot?#iefix') format('embedded-opentype'),
         url('../font/Oswald-Bold.woff2') format('woff2'),

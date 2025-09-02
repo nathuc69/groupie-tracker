@@ -238,7 +238,7 @@ main > div:first-child {
 	grid-template-areas: 
 		"B R T M"
 		"B S T M";
-		justify-content: stretch;
+	place-content: stretch;
 }
 
 /*#panel > div:first-child > * {

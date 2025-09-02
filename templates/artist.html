@@ -1,65 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Groupie-Tracker</title>
-	<link rel="stylesheet" href="/assets/css/style.css">
-</head>
+	
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Groupie-Tracker</title>
+		<link rel="stylesheet" href="/assets/css/fonts.css">
+		<link rel="stylesheet" href="/assets/css/artist-S.css" media="(max-width: 637px)">
+		<link rel="stylesheet" href="/assets/css/artist-M.css" media="(min-width: 638px) and (max-width: 1105px)">
+		<link rel="stylesheet" href="/assets/css/artist-L.css" media="(min-width: 1106px) and (max-width: 1558px)">
+		<link rel="stylesheet" href="/assets/css/artist-XL.css" media="(min-width: 1559px)">
+	</head>
 
-<body>
-	<button onclick="history.back()">← Return to list</button>
+	<body>
 
-	<div class="artist-card">
-		<h1>{{.Name}}</h1>
-		<img src="{{.Image}}" alt="{{.Name}}">
-		<p>Creation : {{.CreationDate}}</p>
-		<p>First album : {{.FirstAlbum}}</p>
+		<aside id="viewportDim2"></aside>
 
-		<h2>Members</h2>
-		<ul>
-			{{range .Members}}
-			<li>{{.}}</li>
-			{{end}}
-		</ul>
+		<main>
+			<!--<button id="back" onclick="history.back()"><p>← back</p></button>-->
+			<div id="back2black">
+				<a href="/">← back</a>
+			</div>
 
-		<h2>Concert Locations</h2>
-    	<ul>
-      		{{range .Locations}}
-        	<li>{{.}}</li>
-      		{{end}}
-    	</ul>
+			<div id ="magCover">
+				<div>
+					<h2>Members :</h2>
+					<ul>
+						{{range .Members}}
+						<li class="magText">{{.}}</li>
+						{{end}}
+					</ul>
+				</div>
 
-    	<h2>Concert Dates</h2>
-    	<ul>
-      		{{range .Dates}}
-        	<li>{{.}}</li>
-      		{{end}}
-    	</ul>
+				<!--<img src="{{.Image}}" alt="{{.Name}}">-->
+				<div>
+					<h2>Creation : </h2>
+					<p class="magText">{{.CreationDate}}</p>
+				</div>
+				
+				<div>
+					<h2>First album :</h2>
+					<p class="magText">{{.FirstAlbum}}</p>
+				</div>
+				
+				<div></div>
 
-    	<h2>Relations locations → dates</h2>
-    	<table border="1">
-      		<tr><th>Location</th><th>Date</th></tr>
-      		{{range $loc, $ds := .Relations}}
-        	<tr>
-          		<td>{{$loc}}</td>
-          		<td>
-            		{{range $i, $d := $ds}}
-            		{{if $i}}, {{end}}{{ $d }}
-            		{{end}}
-          		</td>
-        	</tr>
-      		{{end}}
-    	</table>
-	</div>
-	<h2>Carte des lieux de concert</h2>
-{{ if .StaticMapURL }}
-	<img src="{{.StaticMapURL}}" alt="Carte des lieux de concert" style="max-width: 100%; height: auto;">
-{{ else }}
-	<p>Aucune coordonnée disponible pour afficher la carte.</p>
-{{ end }}
+				<h1>{{.Name}} !</h1>
+			</div>
 
+			<div id="concertsLocations">
+				<h2>Concert Locations</h2>
+				<ul>
+					{{range .Locations}}
+					<li>{{.}}</li>
+					{{end}}
+				</ul>
+			</div>
 
-</body>
+			<div id="concertsDates">
+				<h2>Concert Dates</h2>
+				<ul>
+					{{range .Dates}}
+					<li>{{.}}</li>
+					{{end}}
+				</ul>
+			</div>
+
+			<div id="concertsRelations">
+				<h2>Relations locations → dates</h2>
+				<table border="1">
+					<tr><th>Location</th><th>Date</th></tr>
+					{{range $loc, $ds := .Relations}}
+					<tr>
+						<td>{{$loc}}</td>
+						<td>
+							{{range $i, $d := $ds}}
+							{{if $i}}, {{end}}{{ $d }}
+							{{end}}
+						</td>
+					</tr>
+					{{end}}
+				</table>
+			</div>
+
+			<div id="geoMap">
+				<!--<h2>Carte des lieux de concert</h2>-->
+				{{ if .StaticMapURL }}
+				<!--<div style="background-image: url('{{.StaticMapURL}}');">-->
+					<img src="{{.StaticMapURL}}" alt="concert locations map">
+				<!--</div>-->
+				{{ else }}
+				<p>no concerts to display</p>
+				{{ end }}
+				
+			</div>
+		</main>
+
+		<footer>
+			<p>Developed by the AuJoNa team. &copy; 2025-2027. All rights reserved.</p>
+		</footer>
+
+	</body>
+
+	<script src="assets/js/script.js"></script>
 
 </html>
