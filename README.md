@@ -71,21 +71,10 @@ groupie-tracker/
 │   └── assets/
 │       ├── css/
 │       ├── font/
-│       └── img/
+│       |── img/
+│       └── js/
 └── README.md
 ```
-
----
-
-## Instructions
-
-- The backend **must be written in Go** (no external packages).
-- The website and server **must not crash** at any time.
-- All pages must work correctly and handle errors gracefully.
-- Follow Go best practices for code structure and clarity.
-- **Unit tests** are recommended for your core logic.
-
----
 
 ## Learning Goals
 
