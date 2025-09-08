@@ -5,75 +5,115 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Groupie-Tracker</title>
-        <link rel="stylesheet" href="/assets/css/fonts.css">
-		<link rel="stylesheet" href="/assets/css/index.css">
+		<link rel="stylesheet" href="/assets/css/fonts.css">
+		<link rel="stylesheet" href="/assets/css/index-S.css" media="(max-width: 637px)">
+		<link rel="stylesheet" href="/assets/css/index-M.css" media="(min-width: 638px) and (max-width: 1105px)">
+		<link rel="stylesheet" href="/assets/css/index-L.css" media="(min-width: 1106px) and (max-width: 1690px)">
+		<link rel="stylesheet" href="/assets/css/index-XL.css" media="(min-width: 1691px)">
+		<link rel="preload" as="image" href="/assets/img/img_index/filters-on.webp">
+		<link rel="preload" as="image" href="/assets/img/img_index/loupe-in.webp">
+		<link rel="preload" as="image" href="/assets/img/img_index/tagline-butt-in.webp">
+		<!--<audio id="rewindSound" src="/assets/sound/rewind.mp3" preload="auto"></audio>-->
 	</head>
 
 	<body>
 
+		<!--<aside id="viewportDim"></aside>-->
+
 		<header>
             <form id="filtersForm" action="/" method="GET">
-                <fieldset>
+                <fieldset id="members">
 					<legend>Number of Band Members</legend>
-					<div id="members-number" role="group" aria-label="Basic radio toggle button group">
- 					   <label for="m1">1</label>
-    				   <input type="checkbox" id="m1" name="members" value="1"
-        					{{ range .Filter.Members }}{{ if eq . 1 }}checked{{ end }}{{ end }}>
-   					   <label for="m2">2</label>
-                       <input type="checkbox" id="m2" name="members" value="2"
-        					{{ range .Filter.Members }}{{ if eq . 2 }}checked{{ end }}{{ end }}>
-    					<label for="m3">3</label>
-    					<input type="checkbox" id="m3" name="members" value="3"
-        					{{ range .Filter.Members }}{{ if eq . 3 }}checked{{ end }}{{ end }}>
-    					<label for="m4">4</label>
-    					<input type="checkbox" id="m4" name="members" value="4"
-        					{{ range .Filter.Members }}{{ if eq . 4 }}checked{{ end }}{{ end }}>
-    					<label for="m5">5</label>
-    					<input type="checkbox" id="m5" name="members" value="5"
-        					{{ range .Filter.Members }}{{ if eq . 5 }}checked{{ end }}{{ end }}>
-    					<label for="m6">6</label>
-    					<input type="checkbox" id="m6" name="members" value="6"
-        					{{ range .Filter.Members }}{{ if eq . 6 }}checked{{ end }}{{ end }}>
-    					<label for="m7">7</label>
-    					<input type="checkbox" id="m7" name="members" value="7"
-        					{{ range .Filter.Members }}{{ if eq . 7 }}checked{{ end }}{{ end }}>
-						<label for="m8">8</label>
-						<input type="checkbox" id="m8" name="members" value="8"
-							{{ range .Filter.Members }}{{ if eq . 8 }}checked{{ end }}{{ end}}>
+					<div id="members-number" role="group">
+						<label for="m1">
+							<input type="checkbox" id="m1" name="members" value="1"
+								{{range .Filter.Members}}{{if eq . 1}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>1</p>
+						</label>
+						<label for="m2">
+							<input type="checkbox" id="m2" name="members" value="2"
+							{{range .Filter.Members}}{{if eq . 2}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>2</p>
+						</label>
+						<label for="m3">
+							<input type="checkbox" id="m3" name="members" value="3"
+							{{range .Filter.Members}}{{if eq . 3}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>3</p>
+						</label>
+						<label for="m4">
+							<input type="checkbox" id="m4" name="members" value="4"
+								{{range .Filter.Members}}{{if eq . 4}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>4</p>
+						</label>
+						<label for="m5">
+							<input type="checkbox" id="m5" name="members" value="5"
+							{{range .Filter.Members}}{{if eq . 5}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>5</p>
+						</label>
+						<label for="m6">
+							<input type="checkbox" id="m6" name="members" value="6"
+							{{range .Filter.Members}}{{if eq . 6}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>6</p>
+						</label>
+						<label for="m7">
+							<input type="checkbox" id="m7" name="members" value="7"
+							{{range .Filter.Members}}{{if eq . 7}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>7</p>
+						</label>
+						<label for="m8">
+							<input type="checkbox" id="m8" name="members" value="8"
+							{{range .Filter.Members}}{{if eq . 8}}checked{{end}}{{end}}>
+							<span class="custom-checkbox"></span>
+							<p>8</p>
+						</label>
 					</div>
 
 				</fieldset>
 
-				<fieldset>
+				<fieldset id="creation">
 					<legend>Band Creation Year</legend>
 					<label for="creationStart">between... </label>
-					<input type="range" id="creationStart" name="creationStart" 
-						min="1925" max="2025" step="1"
+					<input type="range" class="slider"
+						id="creationStart" name="creationStart" 
+						min="1950" max="2025" step="1"
 						value="{{.Filter.CreationStart}}"
 						oninput="creationStartOutput.value = this.value">
 					<output id="creationStartOutput" for="creationStart">{{.Filter.CreationStart}}</output>
 					<label for="creationEnd">...and </label>
-					<input type="range" id="creationEnd" name="creationEnd" min="1925" max="2025" step="1"
+					<input type="range" class="slider"
+						id="creationEnd" name="creationEnd" 
+						min="1950" max="2025" step="1"
 						value="{{.Filter.CreationEnd}}"
 						oninput="creationEndOutput.value = this.value">
 					<output id="creationEndOutput" for="creationEnd">{{.Filter.CreationEnd}}</output>
 				</fieldset>
 
-				<fieldset>
+				<fieldset id="firstAlbum">
 					<legend>First Album Release Date</legend>
 					<label for="firstAlbumStart">between... </label>
-					<input type="range" id="firstAlbumStart" name="firstAlbumStart" min="1925" max="2025" step="1"
+					<input type="range" class="slider"
+						id="firstAlbumStart" name="firstAlbumStart" 
+						min="1950" max="2025" step="1"
 						value="{{.Filter.FirstAlbumStart}}"
 						oninput="firstAlbumStartOutput.value = this.value">
 					<output id="firstAlbumStartOutput" for="firstAlbumStart">{{.Filter.FirstAlbumStart}}</output>
 					<label for="firstAlbumEnd">...and </label>
-					<input type="range" id="firstAlbumEnd" name="firstAlbumEnd" min="1925" max="2025" step="1"
+					<input type="range" class="slider"
+						id="firstAlbumEnd" name="firstAlbumEnd" 
+						min="1950" max="2025" step="1"
 						value="{{.Filter.FirstAlbumEnd}}"
 					oninput="firstAlbumEndOutput.value = this.value">
 					<output id="firstAlbumEndOutput" for="firstAlbumEnd">{{.Filter.FirstAlbumEnd}}</output>
 				</fieldset>
 
-				<fieldset>
+				<fieldset id="concerts">
 					<legend>Concert Locations</legend>
 					<div>
 						<label for="subCountry">Location :</label>
@@ -92,23 +132,31 @@
 
 		<main>
 			<div>
-				<div id="settings">
-					<div id="logo">- L O G O -</div>
+				<div id="panel">
 					<div>
-						<button id="toggle-butt">Filters</button>
+						<button id="toggle-butt" data-state="off"></button>
+						<div id="results">
+							<div id="led" data-state="{{if .Filter.HasFilters}}on{{else}}off{{end}}"></div>
+							<p id="miniScreen1">{{len .Artists}} artists found</p>
+						</div>
 						<form id="searchForm" action="/" method="GET">
-    						<input type="search" id="search-input" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
+    						<input id="search-input" type="search" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
     						<datalist id="suggestions">
 								{{range .Suggestions}}
             						<option value="{{.Texte}}">{{.Label}}</option>
         						{{end}}
    							</datalist>
-    						<button type="submit">Search</button>
+    						<button type="submit"></button>
 					</form>
+						<div id="miniMenu"><button id="miniMenu-butt" data-state="off"></button></div>
+						<div id="tagline"></div>
 					</div>
 				</div>
+				
 				<div id="cards-container">
-
+					<img id="logo" src="./assets/img/img_index/logo-GT_amp.webp" alt="Groupie Tracker Logo"/>
+					<div class="card filler"></div>
+					<div class="card filler"></div>
 			{{if .Cards}}
 				{{range .Cards}}
 						 <a href="/artist/{{.Artist.ID}}" class="card">
@@ -133,13 +181,21 @@
 							</a>
 					{{end}}
 				{{else}}
-					<p> No Artists Found... </p>
+					<div id="noMatches"></div>
 				{{end}}
 			{{end}}
         </div>
 		</main>
-		<footer><p>DEBUG : {{len .Artists}} artistes</p></footer>
+
+		<footer>
+			<img src="./assets/img/img_index/foot-left.webp" alt="" />
+			<p>Developed by the AuJoNa team. &copy; 2025-2027. All rights reserved.</p>
+			<img src="./assets/img/img_index/foot-right.webp" alt="" />
+			<a href="#" id="back2top"></a>
+		</footer>
 
 	</body>
 
+	<script src="assets/js/script.js"></script>
+	
 </html>

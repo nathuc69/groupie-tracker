@@ -12,7 +12,7 @@ import (
 // Clé API Geoapify
 const geoapifyAPIKey = "516cd2fbacbc465cb04c31ac4a3a8674"
 
-// 🖼️ Template HTML pour la page artiste
+// Template HTML pour la page artiste
 var artistTpl = template.Must(template.ParseFiles("templates/artist.html"))
 
 func Artist(w http.ResponseWriter, r *http.Request, artists []api.Artist) {

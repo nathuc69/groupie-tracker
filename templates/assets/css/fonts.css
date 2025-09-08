@@ -5,8 +5,6 @@
         url('../font/EuropeExt-Bold.woff2') format('woff2'),
         url('../font/EuropeExt-Bold.woff') format('woff'),
         url('../font/EuropeExt-Bold.svg#EuropeExt-Bold') format('svg');
-    font-weight: bold;
-    font-style: normal;
     font-display: swap;
 }
 
@@ -17,9 +15,17 @@
         url('../font/ChiselNormal.woff2') format('woff2'),
         url('../font/ChiselNormal.woff') format('woff'),
         url('../font/ChiselNormal.svg#ChiselNormal') format('svg');
-    font-weight: normal;
-    font-style: normal;
     font-display: swap;
+}
+
+@font-face {
+	font-family: 'miniScreen';
+	src: url('../font/Doto-Black.eot');
+	src: url('../font/Doto-Black.eot?#iefix') format('embedded-opentype'),
+		url('../font/Doto-Black.woff2') format('woff2'),
+		url('../font/Doto-Black.woff') format('woff'),
+		url('../font/Doto-Black.svg#Doto-Black') format('svg');
+	font-display: swap;
 }
 
 @font-face {
@@ -71,5 +77,56 @@
         url('../font/Snake.woff') format('woff'),
 		url('../font/Snake.ttf') format('truetype'),
         url('../font/Snake.svg#Snake') format('svg');
+    font-display: swap;
+}
+
+/******************************************/
+
+@font-face {
+    font-family: 'Oswald-m';
+    src: url('../font/Oswald-Medium.eot');
+    src: url('../font/Oswald-Medium.eot?#iefix') format('embedded-opentype'),
+        url('../font/Oswald-Medium.woff2') format('woff2'),
+        url('../font/Oswald-Medium.woff') format('woff'),
+        url('../font/Oswald-Medium.ttf') format('truetype'),
+        url('../font/Oswald-Medium.svg#Oswald-Medium') format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Oswald-sb';
+    src: url('../font/Oswald-SemiBold.eot');
+    src: url('../font/Oswald-SemiBold.eot?#iefix') format('embedded-opentype'),
+        url('../font/Oswald-SemiBold.woff2') format('woff2'),
+        url('../font/Oswald-SemiBold.woff') format('woff'),
+        url('../font/Oswald-SemiBold.ttf') format('truetype'),
+        url('../font/Oswald-SemiBold.svg#Oswald-SemiBold') format('svg');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Oswald-b';
+    src: url('../font/Oswald-Bold.eot');
+    src: url('../font/Oswald-Bold.eot?#iefix') format('embedded-opentype'),
+        url('../font/Oswald-Bold.woff2') format('woff2'),
+        url('../font/Oswald-Bold.woff') format('woff'),
+        url('../font/Oswald-Bold.ttf') format('truetype'),
+        url('../font/Oswald-Bold.svg#Oswald-Bold') format('svg');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'flyer-band-name';
+    src: url('../font/PirataOne-Regular.eot');
+    src: url('../font/PirataOne-Regular.eot?#iefix') format('embedded-opentype'),
+        url('../font/PirataOne-Regular.woff2') format('woff2'),
+        url('../font/PirataOne-Regular.woff') format('woff'),
+        url('../font/PirataOne-Regular.svg#PirataOne-Regular') format('svg');
     font-display: swap;
 }
