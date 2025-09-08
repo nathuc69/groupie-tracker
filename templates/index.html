@@ -137,7 +137,9 @@
 						<button id="toggle-butt" data-state="off"></button>
 						<div id="results">
 							<div id="led" data-state="{{if .Filter.HasFilters}}on{{else}}off{{end}}"></div>
-							<p id="miniScreen1">{{len .Artists}} artists found</p>
+							<p id="miniScreen1">
+								{{if .Artists}}{{len .Artists}}{{end}}
+								{{if .Cards}}{{len .Cards}}{{end}} artists found</p>
 						</div>
 						<form id="searchForm" action="/" method="GET">
     						<input id="search-input" type="search" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
@@ -171,20 +173,20 @@
 			{{else}}
 				{{if .Artists}}
 					{{range .Artists}}
-							<a href="/artist/{{.ID}}" class="card">
-								<div class="card-img1" style="background-image: url('{{.Image}}');">
-									<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
-								</div>
-								<div class="card-txt">
-									<p>{{.Name}}</p>
-								</div>
-							</a>
+						<a href="/artist/{{.ID}}" class="card">
+							<div class="card-img1" style="background-image: url('{{.Image}}');">
+								<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+							</div>
+							<div class="card-txt">
+								<p>{{.Name}}</p>
+							</div>
+						</a>
 					{{end}}
 				{{else}}
 					<div id="noMatches"></div>
 				{{end}}
 			{{end}}
-        </div>
+        	</div>
 		</main>
 
 		<footer>
