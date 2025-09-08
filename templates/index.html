@@ -138,8 +138,12 @@
 						<div id="results">
 							<div id="led" data-state="{{if .Filter.HasFilters}}on{{else}}off{{end}}"></div>
 							<p id="miniScreen1">
-								{{if .Artists}}{{len .Artists}}{{end}}
-								{{if .Cards}}{{len .Cards}}{{end}} artists found</p>
+								{{if .Artists}}{{len .Artists}}
+								{{else}}
+									{{if .Cards}}{{len .Cards}}
+									{{else}}0
+									{{end}}
+								{{end}} artists found</p>
 						</div>
 						<form id="searchForm" action="/" method="GET">
     						<input id="search-input" type="search" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
