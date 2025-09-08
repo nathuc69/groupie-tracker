@@ -19,21 +19,23 @@ func main() {
 		mux.HandleFunc("/errors/", func(w http.ResponseWriter, r *http.Request) {
 			handlers.RenderError(w, 500, "Can't load data :")
 		})
-		//log.Fatalf("Impossible de charger les artistes au démarrage : %v", err)
 	}
-	//log.Printf("DEBUG : Fetch initial → %d artistes récupérés", len(artists))
 
 	cacheData := api.BuildLocations(artists)
 
 	// Route pour la page d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		handlers.Index(w, r, artists, cacheData.AllLocs, cacheData.ArtistLocs)
-		// handlers.Index(w, r)
 	})
 
 	// Route pour page 'Artist'
 	mux.HandleFunc("/artist/", func(w http.ResponseWriter, r *http.Request) {
-		handlers.Artist(w, r, artists)
+		if err != nil || len(artists) == 0 {
+			handlers.RenderError(w, 500, "Can't load data :")
+			return
+		} else {
+			handlers.Artist(w, r, artists)
+		}
 	})
 
 	// Fichiers statiques (CSS, JS, images…)

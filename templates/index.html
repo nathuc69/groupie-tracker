@@ -126,6 +126,7 @@
 					</div>
 				</fieldset>
 				<button type="submit">Apply</button>
+				<a href="/">reset</a>
             </form>
 		</header>
 
@@ -139,9 +140,14 @@
 							<p id="miniScreen1">{{len .Artists}} artists found</p>
 						</div>
 						<form id="searchForm" action="/" method="GET">
-							<input id="miniScreen2" type="search" name="q" placeholder="Search" value="{{.Filter.Search}}">
-							<button type="submit"></button>
-						</form>
+    						<input id="search-input" type="search" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
+    						<datalist id="suggestions">
+								{{range .Suggestions}}
+            						<option value="{{.Texte}}">{{.Label}}</option>
+        						{{end}}
+   							</datalist>
+    						<button type="submit"></button>
+					</form>
 						<div id="miniMenu"><button id="miniMenu-butt" data-state="off"></button></div>
 						<div id="tagline"></div>
 					</div>
@@ -151,23 +157,34 @@
 					<img id="logo" src="./assets/img/img_index/logo-GT_amp.webp" alt="Groupie Tracker Logo"/>
 					<div class="card filler"></div>
 					<div class="card filler"></div>
+			{{if .Cards}}
+				{{range .Cards}}
+						 <a href="/artist/{{.Artist.ID}}" class="card">
+                            <div class="card-img1" style="background-image: url('{{.Artist.Image}}');">
+                                <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" class="card-img2">
+                            </div>
+                            <div class="card-txt">
+                                <p>{{.Artist.Name}}</p>
+                            </div>
+                        </a>
+				{{end}}
+			{{else}}
+				{{if .Artists}}
 					{{range .Artists}}
-					<a href="/artist/{{.ID}}" class="card">
-						<div class="card-img1" style="background-image: url('{{.Image}}');">
-							<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
-						</div>
-						<div class="card-txt">
-							<p>{{.Name}}</p>
-							{{/*<h2>{{.Name}}</h2>*/}}
-							{{/*<p>First album : {{.FirstAlbum}}</p>*/}}
-							{{/*<p>Creation : {{.CreationDate}}</p>*/}}
-						</div>
-					</a>
-					{{else}}
-					<div id="noMatches"></div>
+							<a href="/artist/{{.ID}}" class="card">
+								<div class="card-img1" style="background-image: url('{{.Image}}');">
+									<img src="{{.Image}}" alt="{{.Name}}" class="card-img2">
+								</div>
+								<div class="card-txt">
+									<p>{{.Name}}</p>
+								</div>
+							</a>
 					{{end}}
-				</div>
-			</div>
+				{{else}}
+					<div id="noMatches"></div>
+				{{end}}
+			{{end}}
+        </div>
 		</main>
 
 		<footer>

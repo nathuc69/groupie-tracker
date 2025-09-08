@@ -326,7 +326,7 @@ main > div:first-child {
 }
 
 #miniScreen1,
-#miniScreen2 {
+#search-input {
 	/*background-color: rgb(121, 148, 109);*/
 	background: linear-gradient(to bottom,
 		hsl(102, 15%, 59%) 0%,
@@ -358,18 +358,18 @@ main > div:first-child {
 	color: rgba(0,32,16,.7);
 }
 
-#miniScreen2 {
+#search-input {
 	cursor: text;
 }
-#miniScreen2::placeholder {
+#search-input::placeholder {
 	font-style: italic;
 	color: rgba(0,32,16,.7);
 	opacity: .7;
 }
-#miniScreen2:focus {
+#search-input:focus {
 	outline: none;
 }
-#miniScreen2:focus::placeholder {
+#search-input:focus::placeholder {
 	color: transparent;
 }
 
@@ -696,7 +696,7 @@ footer > img:nth-child(3) {
 		padding-left: calc(7vw + 6px);
 	}
 	#miniScreen1,
-	#miniScreen2 {
+	#search-input {
 		width: 30vw;
 		max-width: none;
 	}
@@ -715,7 +715,7 @@ footer > img:nth-child(3) {
 
 @media screen and (max-width: 359px) {
 	#miniScreen1,
-	#miniScreen2 {
+	#search-input {
 		width: 40vw;
 	}
 }

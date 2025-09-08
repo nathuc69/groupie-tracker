@@ -12,8 +12,6 @@ type ErrorData struct {
 
 // renderError génère et affiche une page d'erreur
 func RenderError(w http.ResponseWriter, statusCode int, message string) {
-	// Définir le code de statut HTTP de la réponse
-	////w.WriteHeader(statusCode)
 
 	// Préparer les données pour le template d'erreur
 	errorData := ErrorData{
