@@ -6,23 +6,21 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Groupie-Tracker</title>
 		<link rel="stylesheet" href="/assets/css/fonts.css">
-		<link rel="stylesheet" href="/assets/css/artist-S.css" media="(max-width: 637px)">
-		<link rel="stylesheet" href="/assets/css/artist-M.css" media="(min-width: 638px) and (max-width: 1105px)">
-		<link rel="stylesheet" href="/assets/css/artist-L.css" media="(min-width: 1106px) and (max-width: 1558px)">
-		<link rel="stylesheet" href="/assets/css/artist-XL.css" media="(min-width: 1559px)">
+		<link rel="stylesheet" href="/assets/css/artist-S.css" media="(max-width: 496px)">
+		<link rel="stylesheet" href="/assets/css/artist-M.css" media="(min-width: 497px) and (max-width: 1105px)">
+		<!--<link rel="stylesheet" href="/assets/css/artist-L.css" media="(min-width: 1106px) and (max-width: 1558px)">-->
+		<link rel="stylesheet" href="/assets/css/artist-L.css" media="(min-width: 1106px)">
 	</head>
 
 	<body>
 
-		<aside id="viewportDim2"></aside>
-
 		<main>
 			<!--<button id="back" onclick="history.back()"><p>← back</p></button>-->
 			<div id="back2black">
-				<a href="/">← back</a>
+				<a href="/"><span>←</span><br/>Back to List</a>
 			</div>
 
-			<div id ="magCover">
+			<div id="magCover" style="background: url('/assets/img/img_artist/GT-cover_{{.ID}}.webp') no-repeat top right / contain;">
 				<div>
 					<h2>Members :</h2>
 					<ul>
@@ -48,27 +46,42 @@
 				<h1>{{.Name}} !</h1>
 			</div>
 
-			<div id="concertsLocations">
-				<h2>Concert Locations</h2>
-				<ul>
-					{{range .Locations}}
-					<li>{{.}}</li>
-					{{end}}
-				</ul>
+			<div class="box4shadow">
+				<div id="concertsLocations" class="hyphenedList">
+					<h2>Concert Locations</h2>
+					<ul>
+						{{range .Locations}}
+						<li>{{.}}</li>
+						{{end}}
+					</ul>
+					<!--<div class="fakeShadow"></div>-->
+				</div>
+				<img src="/assets/img/img_artist/note1-shadow.webp" class="fake-shadow" alt="">
 			</div>
 
-			<div id="concertsDates">
-				<h2>Concert Dates</h2>
-				<ul>
-					{{range .Dates}}
-					<li>{{.}}</li>
-					{{end}}
-				</ul>
+			<div class="box4shadow">
+				<div id="concertsDates" class="hyphenedList">
+					<h2>Concert Dates</h2>
+					<ul>
+						{{range .Dates}}
+						<li>{{.}}</li>
+						{{end}}
+					</ul>
+				</div>
+				<img src="/assets/img/img_artist/note2-shadow.webp" class="fake-shadow" alt="">
 			</div>
+
 
 			<div id="concertsRelations">
-				<h2>Relations locations → dates</h2>
-				<table border="1">
+				<div id="sponsors">
+					<div><img src="/assets/img/img_artist/Pepsi_2023.png" alt="logo sponsor 1"/></div>
+					<p> & </p>
+					<div><img src="/assets/img/img_artist/Logo-NRJ.png" alt="logo sponsor 2"/></div>
+					<p> present</p>
+				</div>
+				<h2><span>{{.Name}}</span> on Tour !</h2>
+				<!--<table border="1">-->
+				<table>
 					<tr><th>Location</th><th>Date</th></tr>
 					{{range $loc, $ds := .Relations}}
 					<tr>
@@ -83,16 +96,19 @@
 				</table>
 			</div>
 
-			<div id="geoMap">
-				<!--<h2>Carte des lieux de concert</h2>-->
-				{{ if .StaticMapURL }}
-				<!--<div style="background-image: url('{{.StaticMapURL}}');">-->
-					<img src="{{.StaticMapURL}}" alt="concert locations map">
-				<!--</div>-->
-				{{ else }}
-				<p>no concerts to display</p>
-				{{ end }}
-				
+			<div class="box4shadow">
+				<div id="geoMap">
+					<!--<h2>Carte des lieux de concert</h2>-->
+					{{ if .StaticMapURL }}
+					<!--<div style="background-image: url('{{.StaticMapURL}}');" class="maskedMap">-->
+					<div class="maskedMap">
+						<img src="{{.StaticMapURL}}" class="maskedMap" alt="concert locations map">
+					</div>
+					{{ else }}
+					<p>no concerts to display</p>
+					{{ end }}
+				</div>
+				<img src="/assets/img/img_artist/map-white-shadow.webp" class="fake-shadow" alt="">
 			</div>
 		</main>
 

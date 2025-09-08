@@ -120,3 +120,13 @@
     font-style: normal;
     font-display: swap;
 }
+
+@font-face {
+    font-family: 'flyer-band-name';
+    src: url('../font/PirataOne-Regular.eot');
+    src: url('../font/PirataOne-Regular.eot?#iefix') format('embedded-opentype'),
+        url('../font/PirataOne-Regular.woff2') format('woff2'),
+        url('../font/PirataOne-Regular.woff') format('woff'),
+        url('../font/PirataOne-Regular.svg#PirataOne-Regular') format('svg');
+    font-display: swap;
+}

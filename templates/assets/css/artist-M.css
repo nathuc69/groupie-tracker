@@ -1,0 +1,496 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*reset simple des tyles prédéfinis:*/
+input, button, textarea, select, a, li {
+	appearance: none;
+	border: none;
+	background: none;
+	font: inherit;
+	color: inherit;
+	padding: 0;
+	margin: 0;
+}
+
+body {
+	background-color: rgb(64, 64, 64);
+	/*background-color: hotpink;*/
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: start;
+	align-items: center;
+	background: url('../img/img_artist/artist-amp-vert.webp') no-repeat center / auto 190vh,
+		url('../img/img_artist/artist-rug-vert.webp') no-repeat center / cover;
+}
+
+body > * {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+/**********************************************************************/
+/*** MAIN *************************************************************/
+/**********************************************************************/
+
+main {
+	/*background: rgba(0, 0, 0, .3);*/
+	flex: 1;
+	padding: 6vh 2vw 2vw 3vw;
+	display: grid;
+	grid-template-columns: 57% 43%;
+	grid-template-rows: 1% repeat(4, auto);
+	/*gap: 2px;*/
+	grid-template-areas: 
+		"B B"
+		"M M" 
+		"L D"
+		"R R"
+		"G G";
+	place-items: stretch;
+}
+
+main > * {
+	/*background: rgba(128, 0, 128, .7);*/
+	display: flex;
+	flex-direction: column;
+}
+
+/**********************************************************************/
+/*** BACK TO LIST *****************************************************/
+/**********************************************************************/
+
+#back2black {
+	grid-area: B;
+	/*background-color: lightgreen;*/
+	width: 100%;
+	height: 100%;
+	color: black;
+	font-family: 'handwriting-1';
+	font-weight: normal;
+	font-style: italic;
+	font-size: 1.7vh;
+	line-height: 1.7vh;
+	letter-spacing: .1vh;
+	display: flex;
+	place-content: bottom left;
+	position: relative;
+}
+
+#back2black a {
+	text-decoration: none;
+	position: absolute;
+	top: -2vh;
+	transition: top .3s ease-in-out;
+	width: 12vh;
+	height: 12vh;
+	padding: 1vh;
+	background: rgb(241, 241, 128) no-repeat center / contain;
+	box-shadow: 3px 5px 10px 2px rgba(0, 0, 0, .7);
+	cursor: pointer;
+	transform: skew(-10deg, 10deg);
+	margin-left: 35%;
+}
+#back2black a:hover {
+	top: -4.5vh;
+}
+
+#back2black span {
+	font-size: 3vh;
+}
+
+/**********************************************************************/
+/*** MAG COVER ********************************************************/
+/**********************************************************************/
+
+#magCover {
+	grid-area: M;
+	height: 70vh;
+	aspect-ratio: 76 / 100;
+	justify-self: center;
+	align-self: center;
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(auto, 45%) 1fr minmax(auto, 40%);
+	grid-template-rows: 1fr auto 25%;
+	grid-template-areas: 
+		"BM V Cr"
+		"BM V FA"
+		"Na Na Na";
+	place-items: stretch;
+	transform: skew(-2deg, 1deg);
+	box-shadow: 3px 5px 10px 2px rgba(0, 0, 0, .7),
+		inset 0 10px 1.2vw 0 rgba(255, 255, 255, .2),
+		inset 0px -10px 1.2vw 0 rgba(0, 16, 32, .2);
+	opacity: 1;
+	z-index: 51;
+}
+#magCover::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to right, 
+		#000 0%,rgba(0,0,0,0) 8%,
+		rgba(255,255,255,0) 10%,rgba(255, 255, 255,.6) 20%,rgba(255,255,255,0) 30%,
+		rgba(0,0,0,0) 35%,rgba(0,0,0,.6) 48%,rgba(0,0,0,0) 68%,
+		rgba(255,255,255,0) 92%,rgba(255, 255, 255,.5) 100%),
+		linear-gradient(to bottom, 
+		rgba(252, 252, 252, .7) 0%,rgba(128, 128, 128, .1) 50%,rgba(0,0,0,.4) 100%);
+	background-blend-mode: soft-light;
+	opacity: .3;
+	z-index: 1;
+}
+
+#magCover > * {
+	/*background-color: rgba(0,0,0,.2);*/
+	display: flex;
+	flex-direction: column;
+	padding: 2vh;
+	color: yellow;
+	font-family: 'Oswald-sb';
+	font-size: 2.6vh;
+	line-height: 3vh;
+	text-shadow: 
+		2px 2px 1px black,
+		-1px 1px 1px black,
+		1px -1px 1px black,
+		-1px -1px 1px black;
+}
+#magCover h2 {
+	color: rgb(201, 13, 13);
+	font-family: 'Oswald-m';
+	font-size: 2vh;
+	text-shadow: 
+		1px 1px 1px white;
+}
+
+#magCover div:first-child {
+	grid-area: BM;
+	appearance: none;
+	place-self: end start;
+	place-items: start;
+}
+#magCover div:first-child > * {
+	list-style: none;
+}
+#magCover div:nth-child(2) {
+	grid-area: Cr;
+	place-self: end;
+	place-items: end;
+}
+#magCover div:nth-child(3) {
+	grid-area: FA;
+	place-self: end;
+	place-items: end;
+}
+#magCover div:nth-child(4) {
+	grid-area: V;
+}
+#magCover h1 {
+	grid-area: Na;
+	/*padding: 2vh;*/
+	color: rgb(253, 39, 39);
+	font-family: 'Oswald-b';
+	font-size: 6.3vh;
+	line-height: 7vh;
+	text-shadow: 
+		2px 2px 1px white;
+	place-self: center;
+	margin-bottom: 5vh;
+}
+
+/**********************************************************************/
+/*** CONCERTS *********************************************************/
+/**********************************************************************/
+
+.hyphenedList ul {
+	list-style: none;
+	padding-left: 1em; /* espace pour le tiret */
+}
+.hyphenedList ul li::before {
+	content: "- ";
+	margin-right: 0.5em;
+}
+/* Si ::marker est supporté */
+@supports selector(::marker) {
+	.hyphenedList ul li::marker {
+		content: "- ";
+	}
+	/* On désactive le ::before pour éviter deux tirets */
+	.hyphenedList ul li::before {
+		content: none;
+	}
+}
+
+.box4shadow {
+	position: relative;
+	width: fit-content;
+	height: fit-content;
+}
+
+/*--------------------------------------------------------------------*/
+/*--- Lieux ----------------------------------------------------------*/
+
+main > div:nth-child(3) {
+	grid-area: L;
+	justify-self: end;
+	align-self: end;
+	transform: skew(-7deg, 6deg);
+	z-index: 21;
+}
+
+#concertsLocations {
+	/*background: lightgreen;*/
+	background: url('../img/img_artist/note1.webp') no-repeat center / 100% 100%;
+	padding: 4vh;
+	position: relative;
+	color: rgba(0, 0, 0, .7);
+	font-family: 'handwriting-3';
+	font-weight: normal;
+	font-style: normal;
+	font-size: 1.7vh;
+	line-height: 1.9vh;
+}
+
+#concertsLocations h2,
+#concertsLocations ul {
+	mix-blend-mode: multiply;
+}
+
+#concertsLocations h2 {
+	font-weight: bold;
+	margin-bottom: .8rem;
+}
+
+/*--- Dates ----------------------------------------------------------*/
+
+main > div:nth-child(4) {
+	grid-area: D;
+	justify-self: start;
+	align-self: end;
+	transform: skew(3deg, -3deg);
+	z-index: 31;
+}
+
+#concertsDates {
+	/*background-color: lightpink;*/
+	background: url('../img/img_artist/note2.webp') no-repeat center / 100% 100%;
+	padding: 4vh;
+	color: rgba(219, 7, 7, .9);
+	font-family: 'handwriting-1';
+	font-weight: normal;
+	font-style: italic;
+	font-size: 1.7vh;
+	line-height: 1.7vh;
+	letter-spacing: .1vh;
+}
+
+#concertsDates h2,
+#concertsDates ul {
+	mix-blend-mode: multiply;
+}
+#concertsDates h2 {
+	font-weight: bold;
+	margin-bottom: .8rem;
+}
+
+/*--- relations-------------------------------------------------------*/
+
+#concertsRelations {
+	grid-area: R;
+	/*background-color: black;*/
+	background: url('../img/img_artist/flyer-tour.jpg') no-repeat center / cover;
+	background-blend-mode: soft-light;
+	color: white;
+	justify-self: center;
+	align-self: center;
+	max-width: 66vw;
+	padding: 2.2vh 4vh 4vh 4vh;
+	/*transform: skew(4deg, -2deg);*/
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: start;
+	align-items: center;
+	box-shadow: 3px 5px 10px 2px rgba(0, 0, 0, .7),
+		inset 10px 10px 10vw 2vw rgba(0, 16, 32, .3),
+		inset -10px 10px 10vw 2vw rgba(0, 16, 32, .3),
+		inset 10px -10px 10vw 2vw rgba(0, 16, 32, .3),
+		inset -10px -10px 10vw 2vw rgba(0, 16, 32, .3);
+	z-index: 11;
+}
+#concertsRelations::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, 
+		rgba(252, 252, 252, .8) 0%,rgba(128, 128, 128, .5) 40%,#000000 100%);
+	mix-blend-mode: screen;
+	opacity: .3;
+	z-index: 1;
+}
+
+#sponsors {
+	display: flex;
+	font-family: 'Oswald-m';
+	/*font-size: 1.6vh;*/
+	justify-self: center;
+	/*text-align: match-parent;*/
+}
+#sponsors div:first-child img {
+	/*background-color: blue;*/
+	height: 2.5vh;
+	width: auto;
+	margin-right: 1vh;
+}
+#sponsors div:nth-child(3) img {
+	/*background-color: red;*/
+	height: 4.5vh;
+	transform: translateY(-1vh);
+	width: auto;
+	/*margin: 0 .8vh;*/
+}
+
+#concertsRelations table {
+	width: fit-content;
+	background-color: rgba(0, 0, 0, .2);
+	border-collapse: collapse;
+	border: 2px solid lightgray;
+	color: white;
+	font-family: 'Oswald-m';
+	font-size: 1.8vh;
+	justify-self: center;
+	margin: 0 auto;
+}
+
+#concertsRelations tr,
+#concertsRelations th,
+#concertsRelations td {
+	border: 1px solid gray;
+	padding: 1vh;
+}
+
+#concertsRelations h2 {
+	font-family: 'Oswald-b';
+	font-size: 3vh;
+	margin: 0 0 2vh 0;
+	text-align: center;
+}
+
+#concertsRelations h2 span {
+	font-family: 'flyer-band-name';
+	font-size: 5vh;
+	letter-spacing: .2vh;
+}
+
+#concertsRelations h2 span,
+#concertsRelations th {
+	text-transform: uppercase;
+}
+
+/**********************************************************************/
+/*** GEO MAP **********************************************************/
+/**********************************************************************/
+
+main > div:nth-child(6) {
+	grid-area: G;
+	justify-content: center;
+	align-items: center;
+	transform: skew(-2deg, 1deg);
+	z-index: 41;
+}
+
+#geoMap {
+	background: url('../img/img_artist/map-white.webp') no-repeat top center / 100% 100%;
+	width: 92vw;
+	height: fit-content;
+	place-self: center;
+	justify-content: center;
+	align-items: center;
+}
+
+#geoMap > div {
+	width: fit-content;
+	height: fit-content;
+	/*background-color: rgb(211, 199, 184);*/
+	background-image: url('../img/img_artist/map-white.webp');
+	background-repeat: no-repeat;
+	background-position: top center;
+	background-size: 100% 100%;
+	background-blend-mode: darken;
+	-webkit-mask-image: url('../img/img_artist/map-white.webp');
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: top center;
+	-webkit-mask-size: contain;
+	-webkit-mask-mode: alpha;
+	mask-image: url('../img/img_artist/map-white.webp');
+	mask-repeat: no-repeat;
+	mask-position: top center;
+	mask-size: 100% 100%;
+	mask-mode: alpha;
+	opacity: 1;
+}
+
+#geoMap img {
+	width: 92vw;
+	height: auto;
+	/*border: 2vh solid skyblue;*/
+	-webkit-mask-image: url('../img/img_artist/map-white.webp');
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: top center;
+	-webkit-mask-size: contain;
+	-webkit-mask-mode: alpha;
+	mask-image: url('../img/img_artist/map-white.webp');
+	mask-repeat: no-repeat;
+	mask-position: top center;
+	mask-size: 100% 100%;
+	mask-mode: alpha;
+	mix-blend-mode: multiply;
+	opacity: .9;
+}
+
+.fake-shadow {
+	position: absolute;
+	top: 10px;
+	left: 7px;
+	width: 100%;
+	height: 100%;
+	mix-blend-mode: multiply;
+	opacity: .7;
+	z-index: -1;
+}
+
+/**********************************************************************/
+/*** FOOTER ***********************************************************/
+/**********************************************************************/
+
+footer {
+	grid-area: F;
+	/*background-color: rgba(255, 69, 0, .4);*/
+	width: 100%;
+	height: 50px;
+	position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: lightgray;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: .8rem;
+	font-style: italic;
+	letter-spacing: .2rem;
+	text-shadow:
+		-1px -1px 4px #000,
+		-1px 1px 4px #000,
+		1px 1px 4px #000,
+		1px -1px 4px #000;
+	text-align: center;
+	vertical-align: center;
+}
