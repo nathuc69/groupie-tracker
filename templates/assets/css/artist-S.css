@@ -77,9 +77,10 @@ main > * {
 	font-family: 'handwriting-1';
 	font-weight: normal;
 	font-style: italic;
-	font-size: 1.7vh;
-	line-height: 1.7vh;
-	letter-spacing: .1vh;
+	font-size: 1.5vh;
+	line-height: 1.5vh;
+	/*letter-spacing: .1vh;*/
+	text-transform: uppercase;
 	display: flex;
 	place-content: bottom left;
 	position: relative;
