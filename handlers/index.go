@@ -25,6 +25,18 @@ type Filter struct {
 	Type            string // "artist", "member", "album", "date", "location"
 }
 
+var defaultFilter = Filter{
+	Members:         nil,
+	CreationStart:   1950,
+	CreationEnd:     2025,
+	FirstAlbumStart: 1950,
+	FirstAlbumEnd:   2025,
+	Country:         "",
+	SubCountry:      "",
+	Search:          "",
+	Type:            "",
+}
+
 // SearchResult : une correspondance trouvée
 type SearchResult struct {
 	Status string // affichage "Member", "Artist/band"...
@@ -80,15 +92,38 @@ func parseFilters(r *http.Request) Filter {
 
 	return Filter{
 		Members:         toIntSlice("members"),
-		CreationStart:   toInt("creationStart", 1925),
+		CreationStart:   toInt("creationStart", 1950),
 		CreationEnd:     toInt("creationEnd", 2025),
-		FirstAlbumStart: toInt("firstAlbumStart", 1925),
+		FirstAlbumStart: toInt("firstAlbumStart", 1950),
 		FirstAlbumEnd:   toInt("firstAlbumEnd", 2025),
 		Country:         q.Get("country"),
 		SubCountry:      q.Get("subCountry"),
 		Search:          q.Get("q"),
 		Type:            q.Get("type"),
 	}
+}
+
+// la méthode "HasFilters" renvoie 'true' si un des champs du formulaire diffère de sa valeur par défaut
+// ceci est utilisé pour l'effet de diode allumée
+func (f Filter) HasFilters() bool {
+	/*return f != defaultFilter*/
+	if len(f.Members) > 0 {
+		return true
+	}
+	if f.CreationStart != defaultFilter.CreationStart ||
+		f.CreationEnd != defaultFilter.CreationEnd ||
+		f.FirstAlbumStart != defaultFilter.FirstAlbumStart ||
+		f.FirstAlbumEnd != defaultFilter.FirstAlbumEnd {
+		return true
+	}
+	if f.Country != defaultFilter.Country ||
+		f.SubCountry != defaultFilter.SubCountry {
+		return true
+	}
+	if f.Search != defaultFilter.Search {
+		return true
+	}
+	return false
 }
 
 // ---------------------------------------------------------------------------

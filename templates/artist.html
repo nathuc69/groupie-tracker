@@ -1,65 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Groupie-Tracker</title>
-	<link rel="stylesheet" href="/assets/css/style.css">
-</head>
+	
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Groupie-Tracker</title>
+		<link rel="stylesheet" href="/assets/css/fonts.css">
+		<link rel="stylesheet" href="/assets/css/artist-S.css" media="(max-width: 496px)">
+		<link rel="stylesheet" href="/assets/css/artist-M.css" media="(min-width: 497px) and (max-width: 1105px)">
+		<!--<link rel="stylesheet" href="/assets/css/artist-L.css" media="(min-width: 1106px) and (max-width: 1558px)">-->
+		<link rel="stylesheet" href="/assets/css/artist-L.css" media="(min-width: 1106px)">
+	</head>
 
-<body>
-	<button onclick="history.back()">← Return to list</button>
+	<body>
 
-	<div class="artist-card">
-		<h1>{{.Name}}</h1>
-		<img src="{{.Image}}" alt="{{.Name}}">
-		<p>Creation : {{.CreationDate}}</p>
-		<p>First album : {{.FirstAlbum}}</p>
+		<main>
+			<!--<button id="back" onclick="history.back()"><p>← back</p></button>-->
+			<div id="back2black">
+				<a href="/"><span>←</span><br/>Back to List</a>
+			</div>
 
-		<h2>Members</h2>
-		<ul>
-			{{range .Members}}
-			<li>{{.}}</li>
-			{{end}}
-		</ul>
+			<div id="magCover" style="background: url('/assets/img/img_artist/GT-cover_{{.ID}}.webp') no-repeat top right / contain;">
+				<div>
+					<h2>Members :</h2>
+					<ul>
+						{{range .Members}}
+						<li class="magText">{{.}}</li>
+						{{end}}
+					</ul>
+				</div>
 
-		<h2>Concert Locations</h2>
-    	<ul>
-      		{{range .Locations}}
-        	<li>{{.}}</li>
-      		{{end}}
-    	</ul>
+				<!--<img src="{{.Image}}" alt="{{.Name}}">-->
+				<div>
+					<h2>Creation : </h2>
+					<p class="magText">{{.CreationDate}}</p>
+				</div>
+				
+				<div>
+					<h2>First album :</h2>
+					<p class="magText">{{.FirstAlbum}}</p>
+				</div>
+				
+				<div></div>
 
-    	<h2>Concert Dates</h2>
-    	<ul>
-      		{{range .Dates}}
-        	<li>{{.}}</li>
-      		{{end}}
-    	</ul>
+				<h1>{{.Name}} !</h1>
+			</div>
 
-    	<h2>Relations locations → dates</h2>
-    	<table border="1">
-      		<tr><th>Location</th><th>Date</th></tr>
-      		{{range $loc, $ds := .Relations}}
-        	<tr>
-          		<td>{{$loc}}</td>
-          		<td>
-            		{{range $i, $d := $ds}}
-            		{{if $i}}, {{end}}{{ $d }}
-            		{{end}}
-          		</td>
-        	</tr>
-      		{{end}}
-    	</table>
-	</div>
-	<h2>Carte des lieux de concert</h2>
-{{ if .StaticMapURL }}
-	<img src="{{.StaticMapURL}}" alt="Carte des lieux de concert" style="max-width: 100%; height: auto;">
-{{ else }}
-	<p>Aucune coordonnée disponible pour afficher la carte.</p>
-{{ end }}
+			<div class="box4shadow">
+				<div id="concertsLocations" class="hyphenedList">
+					<h2>Concert Locations</h2>
+					<ul>
+						{{range .Locations}}
+						<li>{{.}}</li>
+						{{end}}
+					</ul>
+					<!--<div class="fakeShadow"></div>-->
+				</div>
+				<img src="/assets/img/img_artist/note1-shadow.webp" class="fake-shadow" alt="">
+			</div>
+
+			<div class="box4shadow">
+				<div id="concertsDates" class="hyphenedList">
+					<h2>Concert Dates</h2>
+					<ul>
+						{{range .Dates}}
+						<li>{{.}}</li>
+						{{end}}
+					</ul>
+				</div>
+				<img src="/assets/img/img_artist/note2-shadow.webp" class="fake-shadow" alt="">
+			</div>
 
 
-</body>
+			<div id="concertsRelations">
+				<div id="sponsors">
+					<div><img src="/assets/img/img_artist/Pepsi_2023.png" alt="logo sponsor 1"/></div>
+					<p> & </p>
+					<div><img src="/assets/img/img_artist/Logo-NRJ.png" alt="logo sponsor 2"/></div>
+					<p> present</p>
+				</div>
+				<h2><span>{{.Name}}</span> on Tour !</h2>
+				<!--<table border="1">-->
+				<table>
+					<tr><th>Location</th><th>Date</th></tr>
+					{{range $loc, $ds := .Relations}}
+					<tr>
+						<td>{{$loc}}</td>
+						<td>
+							{{range $i, $d := $ds}}
+							{{if $i}}, {{end}}{{ $d }}
+							{{end}}
+						</td>
+					</tr>
+					{{end}}
+				</table>
+			</div>
+
+			<div class="box4shadow">
+				<div id="geoMap">
+					<!--<h2>Carte des lieux de concert</h2>-->
+					{{ if .StaticMapURL }}
+					<!--<div style="background-image: url('{{.StaticMapURL}}');" class="maskedMap">-->
+					<div class="maskedMap">
+						<img src="{{.StaticMapURL}}" class="maskedMap" alt="concert locations map">
+					</div>
+					{{ else }}
+					<p>no concerts to display</p>
+					{{ end }}
+				</div>
+				<img src="/assets/img/img_artist/map-white-shadow.webp" class="fake-shadow" alt="">
+			</div>
+		</main>
+
+		<footer>
+			<p>Developed by the AuJoNa team. &copy; 2025-2027. All rights reserved.</p>
+		</footer>
+
+	</body>
+
+	<script src="assets/js/script.js"></script>
 
 </html>
