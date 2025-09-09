@@ -4,16 +4,28 @@
 
 **Groupie Tracker** is a web application written in Go that consumes a provided API to display information about music bands and artists. The project focuses on data manipulation, visualization, and client-server interactions.
 
+You must follow the same principles as the first subject.
+
 ---
 
-## API Structure
+## Search Bar Objectives
 
-The API is divided into four parts:
+The search bar is a key feature of Groupie Tracker. It allows users to search for any attribute in the data system, including:
 
-- **artists**: Information about bands/artists (name, image, year of creation, first album date, members).
-- **locations**: Last and/or upcoming concert locations.
-- **dates**: Last and/or upcoming concert dates.
-- **relation**: Links between artists, dates, and locations.
+- **Artist/Band name**
+- **Members**
+- **Locations**
+- **First album date**
+- **Creation date**
+
+**Requirements:**
+- The search must be **case-insensitive**.
+- The search bar must provide **typing suggestions** as the user writes.
+- Each suggestion must display the **type** of the search case (e.g., "Phil Collins - member", "Phil Collins - artist/band").
+- Suggestions update dynamically as the user types.
+
+**Example:**  
+If the user types "phil", suggestions like "Phil Collins - member" and "Phil Collins - artist/band" should appear.
 
 ---
 
@@ -25,6 +37,7 @@ The API is divided into four parts:
 - Handles errors gracefully—no server or page crashes.
 - Clean, maintainable Go code following best practices.
 - Unit tests recommended for core logic.
+- Advanced search bar with live suggestions and type identification.
 
 ---
 
@@ -52,37 +65,40 @@ The API is divided into four parts:
 ```
 groupie-tracker/
 ├── go.mod                # Go module file
-├── main.go                # Entry point, server setup, routing
-├── api/                   # API data fetching and manipulation
+├── main.go               # Entry point, server setup, routing
+├── api/                  # API data fetching and manipulation
 │   ├── fetchartists.go
 │   ├── fetchdates.go
 │   ├── fetchgeoloc.go
 │   ├── fetchlocations.go
 │   ├── fetchlocationsSearch.go
 │   └── fetchrelations.go
-├── handlers/              # HTTP handlers (pages, errors, logic)
+├── handlers/             # HTTP handlers (pages, errors, logic)
 │   ├── artist.go
 │   ├── error.go
 │   └── index.go
-├── templates/             # HTML templates and static assets
+├── templates/            # HTML templates and static assets
 │   ├── artist.html
 │   ├── error.html
 │   ├── index.html
 │   └── assets/
 │       ├── css/
 │       ├── font/
-│       |── img/
+│       ├── img/
 │       └── js/
 └── README.md
 ```
 
-## Learning Goals
+---
 
-- Data manipulation and storage in Go.
-- Working with JSON files and formats.
-- Building and rendering HTML templates.
-- Creating and visualizing events/actions (client-server).
-- Understanding RESTful APIs and client-server communication.
+## Instructions
+
+- The backend **must be written in Go**.
+- Only the **standard Go packages** are allowed.
+- The website and server **must not crash** at any time.
+- All pages must work correctly and handle errors gracefully.
+- Follow Go best practices for code structure and clarity.
+- **Unit tests** are recommended for your core logic.
 
 ---
 
