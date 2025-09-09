@@ -206,7 +206,7 @@ func Suggestions(artists []api.Artist) []Suggestion {
 		)
 
 		// Suggestions pour les membres du groupe.
-		if len(artist.Members) > 1 {
+		if artist.Members[0] != artist.Name {
 			for _, member := range artist.Members {
 				suggestions = append(suggestions, Suggestion{
 					Texte: member,
