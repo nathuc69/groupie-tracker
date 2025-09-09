@@ -91,14 +91,15 @@ groupie-tracker/
 
 ---
 
-## Instructions
+---
 
-- The backend **must be written in Go**.
-- Only the **standard Go packages** are allowed.
-- The website and server **must not crash** at any time.
-- All pages must work correctly and handle errors gracefully.
-- Follow Go best practices for code structure and clarity.
-- **Unit tests** are recommended for your core logic.
+## Learning Goals
+
+- Manipulation, display, and storage of data in Go.
+- Working with JSON files and formats.
+- Building and rendering HTML templates.
+- Creating and displaying events and actions (client-server).
+- Implementing advanced search and suggestion features.
 
 ---
 
