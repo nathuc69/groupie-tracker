@@ -728,7 +728,7 @@ main > div:first-child {
 	opacity: .7;
 }
 #search-input:focus,
-#concerts select:focus  {
+#concerts select:focus {
 	outline: none;
 }
 #search-input:focus::placeholder,
