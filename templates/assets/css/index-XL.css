@@ -3,9 +3,10 @@
     padding: 0;
     box-sizing: border-box;
 }
-html {
+/*html {
 	scroll-behavior: smooth;
-}
+}*/
+
 /*reset simple des tyles prédéfinis:*/
 input, button, textarea, select {
 	appearance: none;
@@ -214,6 +215,7 @@ header div:last-child img:last-child {
 	border-width: 2px;
 	border-style: solid;
 	border-color: rgba(0, 0, 0, .8);
+	place-self: center;
 }
 
 #members > div:nth-child(2) {
