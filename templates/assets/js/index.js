@@ -1,9 +1,20 @@
 /////////////////////////////////////////////////////////////////////////
 // Apparition-Disparition des filtres et tagline ////////////////////////
 
+const togbutt = document.querySelector('#toggle-butt');
 const mmbutt = document.querySelector('#miniMenu-butt');
 const tagline = document.querySelector('#tagline');
 
+togbutt.addEventListener('click', () => {
+	const next = togbutt.getAttribute('data-state') === 'off' ? 'on' : 'off';
+
+	togbutt.setAttribute('data-state', next);
+	togbutt.setAttribute('aria-pressed', next === 'on');
+	//togbutt.textContent = next === 'on' ? 'Désactiver' : 'Activer';
+
+	document.body.classList.toggle('translateBody');
+
+});
 mmbutt.addEventListener('click', () => {
 	const next = mmbutt.getAttribute('data-state') === 'off' ? 'on' : 'off';
 
