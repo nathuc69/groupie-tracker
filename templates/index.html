@@ -6,13 +6,24 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Groupie-Tracker</title>
 		<link rel="stylesheet" href="/assets/css/fonts.css">
+		<link rel="stylesheet" href="/assets/css/nouislider.css">
+
 		<link rel="stylesheet" href="/assets/css/index-S.css" media="(max-width: 637px)">
 		<link rel="stylesheet" href="/assets/css/index-M.css" media="(min-width: 638px) and (max-width: 1105px)">
 		<link rel="stylesheet" href="/assets/css/index-L.css" media="(min-width: 1106px) and (max-width: 1690px)">
 		<link rel="stylesheet" href="/assets/css/index-XL.css" media="(min-width: 1691px)">
+
+		<link rel="stylesheet" href="/assets/css/filters-S.css" media="(max-width: 637px)">
+		<link rel="stylesheet" href="/assets/css/filters-M.css" media="(min-width: 638px) and (max-width: 1105px)">
+		<link rel="stylesheet" href="/assets/css/filters-L.css" media="(min-width: 1106px) and (max-width: 1690px)">
+		<link rel="stylesheet" href="/assets/css/filters-XL.css" media="(min-width: 1691px)">
+		
 		<link rel="preload" as="image" href="/assets/img/img_index/filters-on.webp">
 		<link rel="preload" as="image" href="/assets/img/img_index/loupe-in.webp">
 		<link rel="preload" as="image" href="/assets/img/img_index/tagline-butt-in.webp">
+		<link rel="preload" as="image" href="/assets/img/img_filters/lever-butt_up.webp">
+		<link rel="preload" as="image" href="/assets/img/img_filters/apply-butt-in.webp">
+		<link rel="preload" as="image" href="/assets/img/img_filters/reset-butt-in.webp">
 		<!--<audio id="rewindSound" src="/assets/sound/rewind.mp3" preload="auto"></audio>-->
 	</head>
 
@@ -21,113 +32,131 @@
 		<!--<aside id="viewportDim"></aside>-->
 
 		<header>
-            <form id="filtersForm" action="/" method="GET">
-                <fieldset id="members">
-					<legend>Number of Band Members</legend>
-					<div id="members-number" role="group">
-						<label for="m1">
-							<input type="checkbox" id="m1" name="members" value="1"
-								{{range .Filter.Members}}{{if eq . 1}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>1</p>
-						</label>
-						<label for="m2">
-							<input type="checkbox" id="m2" name="members" value="2"
-							{{range .Filter.Members}}{{if eq . 2}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>2</p>
-						</label>
-						<label for="m3">
-							<input type="checkbox" id="m3" name="members" value="3"
-							{{range .Filter.Members}}{{if eq . 3}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>3</p>
-						</label>
-						<label for="m4">
-							<input type="checkbox" id="m4" name="members" value="4"
-								{{range .Filter.Members}}{{if eq . 4}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>4</p>
-						</label>
-						<label for="m5">
-							<input type="checkbox" id="m5" name="members" value="5"
-							{{range .Filter.Members}}{{if eq . 5}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>5</p>
-						</label>
-						<label for="m6">
-							<input type="checkbox" id="m6" name="members" value="6"
-							{{range .Filter.Members}}{{if eq . 6}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>6</p>
-						</label>
-						<label for="m7">
-							<input type="checkbox" id="m7" name="members" value="7"
-							{{range .Filter.Members}}{{if eq . 7}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>7</p>
-						</label>
-						<label for="m8">
-							<input type="checkbox" id="m8" name="members" value="8"
-							{{range .Filter.Members}}{{if eq . 8}}checked{{end}}{{end}}>
-							<span class="custom-checkbox"></span>
-							<p>8</p>
-						</label>
-					</div>
-
-				</fieldset>
-
-				<fieldset id="creation">
-					<legend>Band Creation Year</legend>
-					<label for="creationStart">between... </label>
-					<input type="range" class="slider"
-						id="creationStart" name="creationStart" 
-						min="1950" max="2025" step="1"
-						value="{{.Filter.CreationStart}}"
-						oninput="creationStartOutput.value = this.value">
-					<output id="creationStartOutput" for="creationStart">{{.Filter.CreationStart}}</output>
-					<label for="creationEnd">...and </label>
-					<input type="range" class="slider"
-						id="creationEnd" name="creationEnd" 
-						min="1950" max="2025" step="1"
-						value="{{.Filter.CreationEnd}}"
-						oninput="creationEndOutput.value = this.value">
-					<output id="creationEndOutput" for="creationEnd">{{.Filter.CreationEnd}}</output>
-				</fieldset>
-
-				<fieldset id="firstAlbum">
-					<legend>First Album Release Date</legend>
-					<label for="firstAlbumStart">between... </label>
-					<input type="range" class="slider"
-						id="firstAlbumStart" name="firstAlbumStart" 
-						min="1950" max="2025" step="1"
-						value="{{.Filter.FirstAlbumStart}}"
-						oninput="firstAlbumStartOutput.value = this.value">
-					<output id="firstAlbumStartOutput" for="firstAlbumStart">{{.Filter.FirstAlbumStart}}</output>
-					<label for="firstAlbumEnd">...and </label>
-					<input type="range" class="slider"
-						id="firstAlbumEnd" name="firstAlbumEnd" 
-						min="1950" max="2025" step="1"
-						value="{{.Filter.FirstAlbumEnd}}"
-					oninput="firstAlbumEndOutput.value = this.value">
-					<output id="firstAlbumEndOutput" for="firstAlbumEnd">{{.Filter.FirstAlbumEnd}}</output>
-				</fieldset>
-
-				<fieldset id="concerts">
-					<legend>Concert Locations</legend>
+			<div id="filtersFormWrapper">
+				<form id="filtersForm" action="/" method="GET">
 					<div>
-						<label for="subCountry">Location :</label>
-    				<select name="subCountry" id="subCountry">
-      					<option value="">-- Tous --</option>
-      					{{range .Locations}}
-        				<option value="{{.}}" {{if eq $.Filter.SubCountry .}}selected{{end}}>{{.}}</option>
-      					{{end}}
-    				</select>
+						<img src="/assets/img/img_filters/logo-GT_audio.webp" alt="" />
+						<p>FILTER SYSTEM v1.0.1</p>
 					</div>
-				</fieldset>
-				<button type="submit">Apply</button>
-				<a href="/">reset</a>
-            </form>
+
+					<fieldset id="members">
+						<!--<legend>Number of Band Members</legend>-->
+						<div id="members-number" role="group">
+							<label for="m1">
+								<p>1</p>
+								<input type="checkbox" id="m1" name="members" value="1"
+									{{range .Filter.Members}}{{if eq . 1}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+							<label for="m2">
+								<p>2</p>
+								<input type="checkbox" id="m2" name="members" value="2"
+								{{range .Filter.Members}}{{if eq . 2}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+							<label for="m3">
+								<p>3</p>
+								<input type="checkbox" id="m3" name="members" value="3"
+								{{range .Filter.Members}}{{if eq . 3}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+							<label for="m4">
+								<p>4</p>
+								<input type="checkbox" id="m4" name="members" value="4"
+									{{range .Filter.Members}}{{if eq . 4}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+							<label for="m5">
+								<p>5</p>
+								<input type="checkbox" id="m5" name="members" value="5"
+								{{range .Filter.Members}}{{if eq . 5}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+							<label for="m6">
+								<p>6</p>
+								<input type="checkbox" id="m6" name="members" value="6"
+								{{range .Filter.Members}}{{if eq . 6}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+							<label for="m7">
+								<p>7</p>
+								<input type="checkbox" id="m7" name="members" value="7"
+								{{range .Filter.Members}}{{if eq . 7}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+							<label for="m8">
+								<p>8</p>
+								<input type="checkbox" id="m8" name="members" value="8"
+								{{range .Filter.Members}}{{if eq . 8}}checked{{end}}{{end}}>
+								<span class="custom-checkbox"></span>
+							</label>
+						</div>
+						<div></div>
+						<div>Number of Band Members</div>
+					</fieldset>
+
+					<fieldset id="creation">
+						<!--<legend>Band Creation Year</legend>-->
+						<div class="gaugeWrapperOut">
+							<div class="gaugeWrapperIn">
+								<div class="gaugeInner">
+									<div class="miniDisplay miniDisplayStart" id="creation_displayStart">1955</div>
+									<div class="miniDisplay miniDisplayEnd" id="creation_displayEnd">2025</div>
+									<div class="graduations" id="creation_graduations"></div>
+									<div class="needle needleStart" id="creation_needleStart"></div>
+									<div class="needle needleEnd" id="creation_needleEnd"></div>
+								</div>
+							</div>
+						</div>
+						<div id="creation_slider" class="gaugeSlider"></div>
+						<input type="hidden" name="creationStart" id="creation_inputStart" value="{{.Filter.CreationStart}}">
+						<input type="hidden" name="creationEnd" id="creation_inputEnd" value="{{.Filter.CreationEnd}}">
+						<div>Band Creation Year</div>
+					</fieldset>
+
+					<fieldset id="firstAlbum">
+						<!--<legend>First Album Release Date</legend>-->
+						<div class="gaugeWrapperOut">
+							<div class="gaugeWrapperIn">
+								<div class="gaugeInner">
+									<div class="miniDisplay miniDisplayStart" id="firstAlbum_displayStart">1955</div>
+									<div class="miniDisplay miniDisplayEnd" id="firstAlbum_displayEnd">2025</div>
+									<div class="graduations" id="firstAlbum_graduations"></div>
+									<div class="needle needleStart" id="firstAlbum_needleStart"></div>
+									<div class="needle needleEnd" id="firstAlbum_needleEnd"></div>
+								</div>
+							</div>
+						</div>
+						<div id="firstAlbum_slider" class="gaugeSlider"></div>
+						<input type="hidden" name="firstAlbumStart" id="firstAlbum_inputStart" value="{{.Filter.FirstAlbumStart}}">
+						<input type="hidden" name="firstAlbumEnd" id="firstAlbum_inputEnd" value="{{.Filter.FirstAlbumEnd}}">
+						<div>First Album Release Date</div>
+					</fieldset>
+
+					<fieldset id="concerts">
+						<!--<legend>Concert Locations</legend>-->
+						<div>
+							<!--<label for="subCountry">Location :</label>-->
+							<select name="subCountry" id="subCountry" class="miniScreen">
+								<option value="">--all locations--</option>
+								{{range .Locations}}
+								<option value="{{.}}" {{if eq $.Filter.SubCountry .}}selected{{end}}>{{.}}</option>
+								{{end}}
+							</select>
+						</div>
+						<div>Concert Locations</div>
+					</fieldset>
+
+					<div>
+						<button type="submit"></button>
+						<a href="/"></a>
+					</div>
+				</form>
+			</div>
+			<div>
+				<img src="/assets/img/img_filters/audioamp-feet-L.webp" alt="" />
+				<img src="/assets/img/img_filters/audioamp-feet-R.webp" alt="" />
+			</div>
 		</header>
 
 		<main>
@@ -137,7 +166,7 @@
 						<button id="toggle-butt" data-state="off"></button>
 						<div id="results">
 							<div id="led" data-state="{{if .Filter.HasFilters}}on{{else}}off{{end}}"></div>
-							<p id="miniScreen1">
+							<p id="miniScreen1" class="miniScreen">
 								{{if .Artists}}
 									{{if eq (len .Artists) 1}}1 artist found
 									{{else}}{{len .Artists}} artists found
@@ -151,7 +180,7 @@
 							</p>
 						</div>
 						<form id="searchForm" action="/" method="GET">
-    						<input id="search-input" type="search" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
+    						<input id="search-input" class="miniScreen" type="search" name="q" placeholder="Search" list="suggestions" value="{{.Filter.Search}}">
     						<datalist id="suggestions">
 								{{range .Suggestions}}
             						<option value="{{.Texte}}">{{.Label}}</option>
@@ -199,14 +228,16 @@
 		</main>
 
 		<footer>
-			<img src="./assets/img/img_index/foot-left.webp" alt="" />
+			<img src="/assets/img/img_index/foot-left.webp" alt="" />
 			<p>Developed by the AuJoNa team. &copy; 2025-2027. All rights reserved.</p>
-			<img src="./assets/img/img_index/foot-right.webp" alt="" />
-			<!--<a href="#" id="back2top"></a>-->
+			<img src="/assets/img/img_index/foot-right.webp" alt="" />
+			<a href="#" id="back2top"></a>
 		</footer>
 
 	</body>
 
-	<script src="assets/js/script.js"></script>
+	<script src="/assets/js/index.js"></script>
+	<script src="/assets/js/nouislider.js"></script>
+	<script src="/assets/js/gauge.js"></script>
 	
 </html>
