@@ -32,7 +32,7 @@ const b2t = document.querySelector('#back2top');
 const rewindSound = document.querySelector('#rewindSound');
 
 function scrollFunction() {
-	if (document.body.scrollTop > 600 || document.documentElement.scrollTop > 600) {
+	if (document.body.scrollTop > 900 || document.documentElement.scrollTop > 900) {
 		b2t.classList.add('revealB2T')
 	} else {
 		b2t.classList.remove('revealB2T')
