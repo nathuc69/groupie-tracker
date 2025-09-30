@@ -31,8 +31,6 @@ var defaultFilter = Filter{
 	CreationEnd:     2025,
 	FirstAlbumStart: 1955,
 	FirstAlbumEnd:   2025,
-	Country:         "",
-	SubCountry:      "",
 	Search:          "",
 	Type:            "",
 }
