@@ -27,12 +27,10 @@ type Filter struct {
 
 var defaultFilter = Filter{
 	Members:         nil,
-	CreationStart:   1950,
+	CreationStart:   1955,
 	CreationEnd:     2025,
-	FirstAlbumStart: 1950,
+	FirstAlbumStart: 1955,
 	FirstAlbumEnd:   2025,
-	Country:         "",
-	SubCountry:      "",
 	Search:          "",
 	Type:            "",
 }
@@ -92,9 +90,9 @@ func parseFilters(r *http.Request) Filter {
 
 	return Filter{
 		Members:         toIntSlice("members"),
-		CreationStart:   toInt("creationStart", 1950),
+		CreationStart:   toInt("creationStart", 1955),
 		CreationEnd:     toInt("creationEnd", 2025),
-		FirstAlbumStart: toInt("firstAlbumStart", 1950),
+		FirstAlbumStart: toInt("firstAlbumStart", 1955),
 		FirstAlbumEnd:   toInt("firstAlbumEnd", 2025),
 		Country:         q.Get("country"),
 		SubCountry:      q.Get("subCountry"),
